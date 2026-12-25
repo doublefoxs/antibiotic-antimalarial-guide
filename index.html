@@ -1,14 +1,13 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
-<title>Acute Infection and Antibiotic Decision Guide</title>
-<meta name="claude:search" content="A draft decision aid for clinicians assessing adults with acute infections. Record findings to see antimalarial, antiviral and antibiotic suggestions and create a clinical note. Not yet clinically approved.">
+<title>Acute Infection and Antibiotic Decision Guide V4</title>
 <style>
-:root{--ink:#132a33;--muted:#52666d;--line:#cfdadb;--paper:#fff;--bg:#eef2f1;--pet:#0b5563;--red:#a8231b;--redbg:#fdecea;--amb:#7a4f00;--ambbg:#fdf3dc;--grn:#17603c;--grnbg:#e6f4ec;--blu:#1d4f91;--blubg:#e8f0fb}
+:root{--ink:#132a33;--muted:#52666d;--line:#cfdadb;--paper:#fff;--bg:#eef2f1;--pet:#0b5563;--red:#a8231b;--redbg:#fdecea;--amb:#7a4f00;--ambbg:#fdf3dc;--grn:#17603c;--grnbg:#e6f4ec;--blu:#1d4f91;--blubg:#e8f0fb;--hdr:var(--pet);--hdrtxt:#fff;--emoji:'';--b1:#0000;--b2:#0000;--b3:#0000;--pop:#d6e6e8}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-header{position:sticky;top:0;z-index:5;background:var(--pet);color:#fff;display:flex;gap:16px;align-items:center;justify-content:space-between;padding:10px 20px}
+header{position:sticky;top:0;z-index:5;background:var(--hdr);color:var(--hdrtxt);display:flex;gap:16px;align-items:center;justify-content:space-between;padding:10px 20px}
 h1{font-size:1.1rem;margin:0;line-height:1.25}header small{display:block;font-weight:400;opacity:.85;font-size:.8rem}
 nav{display:flex;gap:4px}nav a{color:#fff;text-decoration:none;padding:6px 10px;border-radius:6px;font-size:.9rem}nav a:hover{background:#ffffff22}
 button{font:inherit;cursor:pointer;color:inherit}
@@ -68,41 +67,56 @@ footer{max-width:1240px;margin:0 auto;padding:0 20px 30px;color:var(--muted);fon
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{header,#dock,nav,.allno{display:none!important}.wrap{display:block}aside{position:static;max-height:none}}
 select{font:inherit;padding:.5rem;width:100%}
-/* themes */
-:root[data-theme=blue]{--pet:#0b4a8f;--acc:#7fb8ff;--btn:#0b4a8f;--bg:#eef3f9}
-:root[data-theme=green]{--pet:#14603c;--acc:#8fdcb2;--btn:#14603c;--bg:#eef4f0}
-:root[data-theme=purple]{--pet:#4a2a85;--acc:#c5a8ff;--btn:#4a2a85;--bg:#f3f0f8}
-:root[data-theme=candy]{--pet:#7a1f66;--acc:#ff5fa2;--btn:#b0175f;--bg:#fff0f6}
-:root[data-theme=ocean]{--pet:#075e63;--acc:#2ee6d0;--btn:#a8480a;--bg:#e8fbff}
-:root[data-theme=sunset]{--pet:#9a3412;--acc:#ffb000;--btn:#6d28d9;--bg:#fff5e4}
-header{flex-wrap:wrap;border-bottom:5px solid var(--acc)}.primary{background:var(--btn)}h2{color:var(--pet)}
-#theme{width:auto;margin-left:auto;border:0;border-radius:8px;padding:8px;background:#fff;color:#132a33;font-size:.9rem}
-.fun body{font-family:ui-rounded,"SF Pro Rounded",Nunito,"Segoe UI",system-ui,sans-serif}
-.fun h1::before{content:"🩺 "}
-.fun section,.fun .path{border:2px solid var(--acc);border-top-width:7px;border-radius:22px;box-shadow:0 6px 0 #0000000f}
-.fun .yn button,.fun .seg button,.fun .chip,.fun .primary,.fun #new,.fun nav a{transition:transform .25s cubic-bezier(.3,2,.5,1)}
-.fun .yn button,.fun .seg button,.fun .chip{border:2px solid var(--pet);box-shadow:0 3px 0 var(--acc)}
-.fun .yn button:hover,.fun .seg button:hover,.fun .chip:hover,.fun .primary:hover,.fun #new:hover,.fun nav a:hover{transform:translateY(-3px) scale(1.05)}
-.fun button:active{transform:translateY(2px) scale(.94)!important;box-shadow:none!important}
-.fun [aria-pressed=true]{animation:pop .35s}
-.fun .chip[aria-pressed=true]::before{content:"✨ "}
-.fun .primary,.fun #new{border-radius:30px}
-.fun .v,.fun .disp{border-radius:18px}
-@keyframes pop{50%{transform:scale(1.14) rotate(-3deg)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media print{body{background:#fff}}
+.sg{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid #cdd8da;border-radius:10px;padding:8px 10px;margin:6px 0;background:#fff}
+.sg.unlikely{opacity:.65}.sg .hint{margin:2px 0 0}.sg .tag{font-size:.8rem;font-weight:600;border-radius:10px;padding:2px 8px;background:#eef3f4}
+.sg.supported .tag{background:#dff1e3}.sg.possible .tag{background:#fff1cf}
+details>summary{cursor:pointer;min-height:42px;display:flex;align-items:center;font-weight:600}
+.remind{margin:.3rem 0 1rem;padding-left:1.2rem}.remind li{margin:.3rem 0}
+
+/* ---------- colour themes. Decision colours (red, green, amber, blue) never change between themes. ---------- */
+header select{width:auto;max-width:150px;min-height:38px;padding:5px 8px;border-radius:8px;border:1px solid #ffffff88;background:#ffffff26;color:var(--hdrtxt);font-size:.9rem;margin-left:auto}
+header select option,header select optgroup{color:#132a33;background:#fff}
+[data-theme=indigo]{--pet:#3a3f8f;--bg:#eef0f8;--line:#d3d6e8;--pop:#d4d7f0}
+[data-theme=plum]{--pet:#6b2f63;--bg:#f6eff6;--line:#e0d1de;--pop:#e7d3e5}
+[data-theme=graphite]{--pet:#34475a;--bg:#eef0f2;--line:#d3d9de;--pop:#d5dce2}
+[data-theme=sunrise]{--pet:#c2410c;--hdr:linear-gradient(110deg,#c2410c,#be185d,#b45309,#c2410c);--bg:#fff3e6;--line:#f4d2b5;--b1:#ffd8a8;--b2:#ffc2d9;--b3:#ffe58f;--pop:#fcd0a6;--emoji:"☀️"}
+[data-theme=bubblegum]{--pet:#a21caf;--hdr:linear-gradient(110deg,#a21caf,#db2777,#7c3aed,#a21caf);--bg:#fdf0fb;--line:#f0cfee;--b1:#f9c6f0;--b2:#d9c7ff;--b3:#ffc9de;--pop:#f3bdee;--emoji:"🍬"}
+[data-theme=lagoon]{--pet:#0e7490;--hdr:linear-gradient(110deg,#0e7490,#0369a1,#1d4ed8,#0e7490);--bg:#e9f8fc;--line:#bfe6f0;--b1:#a5e8f5;--b2:#bfdbfe;--b3:#b6f2dd;--pop:#b2e4f1;--emoji:"🌊"}
+[data-theme=aurora]{--pet:#6d28d9;--hdr:linear-gradient(110deg,#6d28d9,#0f766e,#be185d,#6d28d9);--bg:#f3f0ff;--line:#d9d0f5;--b1:#d3c4ff;--b2:#b8f0e4;--b3:#ffc8e4;--pop:#d3c5f7;--emoji:"🌈"}
+/* playful mode: livelier motion and colour. It only decorates; it never moves or hides a decision. */
+[data-mode=playful] header{background:var(--hdr);background-size:320% 100%;animation:flow 14s ease infinite;box-shadow:0 3px 14px #0003}
+[data-mode=playful] h1::before{content:var(--emoji);display:inline-block;margin-right:8px;animation:bob 2.6s ease-in-out infinite}
+[data-mode=playful] body::before{content:"";position:fixed;inset:-40px;z-index:-1;pointer-events:none;opacity:.6;background:radial-gradient(circle at 12% 18%,var(--b1) 0 110px,#0000 111px),radial-gradient(circle at 88% 26%,var(--b2) 0 150px,#0000 151px),radial-gradient(circle at 72% 86%,var(--b3) 0 120px,#0000 121px),radial-gradient(circle at 18% 82%,var(--b2) 0 90px,#0000 91px),radial-gradient(circle at 50% 50%,var(--b3) 0 60px,#0000 61px);animation:drift 20s ease-in-out infinite alternate}
+[data-mode=playful] section,[data-mode=playful] .path{border:2px solid var(--line);border-radius:20px;box-shadow:0 5px 0 var(--line)}
+[data-mode=playful] .path{border-top:6px solid var(--pet)}
+[data-mode=playful] h2{color:var(--pet)}
+[data-mode=playful] .v,[data-mode=playful] .disp,[data-mode=playful] .alert,[data-mode=playful] .sg{border-radius:14px}
+[data-mode=playful] button,[data-mode=playful] .yn button{transition:transform .18s cubic-bezier(.3,1.6,.5,1),background-color .2s,box-shadow .2s}
+[data-mode=playful] .chip:hover,[data-mode=playful] .seg button:hover,[data-mode=playful] .yn button:hover,[data-mode=playful] #new:hover,[data-mode=playful] .primary:hover{transform:translateY(-2px) rotate(-1.2deg)}
+[data-mode=playful] button:active{transform:scale(.93)}
+[data-mode=playful] .yn button[aria-pressed=true],[data-mode=playful] .seg button[aria-pressed=true],[data-mode=playful] .chip[aria-pressed=true]{box-shadow:0 0 0 4px var(--pop)}
+[data-mode=playful] .chip{border-width:2px}
+[data-mode=playful] .primary{background:var(--hdr);background-size:320% 100%;animation:flow 14s ease infinite;box-shadow:0 4px 0 #0003}
+[data-mode=playful] #new{box-shadow:0 3px 0 #0003}
+.conf{position:fixed;z-index:60;pointer-events:none;font-size:1.3rem;animation:conf 1.1s ease-out forwards}
+@keyframes flow{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-4px) rotate(8deg)}}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(26px,-30px) scale(1.07)}}
+@keyframes conf{to{transform:translate(var(--dx),calc(var(--dy) + 150px)) rotate(420deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){[data-mode=playful] *,[data-mode=playful] *::before,[data-mode=playful] header{animation:none!important;transition:none!important}.conf{display:none}}
+@media(max-width:560px){header{flex-wrap:wrap}header select{margin-left:0}}
+@media print{[data-mode=playful] body::before{display:none}}
 </style></head><body>
-<header><h1>Acute infection and antibiotic guide<small>V4.0 draft, not yet clinically approved. Supports, never replaces, clinical judgement.</small></h1>
-<nav aria-label="Sections"><a href="#s1">Patient</a><a href="#s2">Vitals</a><a href="#s3">Danger</a><a href="#s4">Problems</a><a href="#s6">Note</a></nav>
-<select id="theme" aria-label="Colour theme"><optgroup label="Serious"><option value="blue">Blue</option><option value="green">Green</option><option value="purple">Purple</option></optgroup><optgroup label="Playful"><option value="candy">Candy</option><option value="ocean">Ocean</option><option value="sunset">Sunset</option></optgroup></select>
-<button type="button" id="new">New patient</button></header>
+<header><h1>Acute infection and antibiotic guide<small>V4.6 draft, not yet clinically approved. Supports, never replaces, clinical judgement.</small></h1>
+<nav aria-label="Sections"><a href="#s1">Patient</a><a href="#s2">Vitals</a><a href="#s3">Danger</a><a href="#s4">Symptoms</a><a href="#s6">Note</a></nav>
+<select id="theme" aria-label="Colour theme"></select><button type="button" id="new">New patient</button></header>
 <div class="wrap"><main id="form"></main>
 <aside id="panel" aria-label="Decisions"><h2>Decisions</h2><div id="alerts" aria-live="assertive"></div><div id="verdicts" aria-live="polite"></div></aside></div>
-<footer>Rule set V4.0-draft. Review date: not yet set. Follow current Nigerian guidance, the facility formulary and local susceptibility data. No patient data is stored or sent.</footer>
+<footer>Rule set V4.6-draft. Review date: not yet set. Follow current Nigerian guidance, the facility formulary and local susceptibility data. No patient data is stored or sent.</footer>
 <button type="button" id="dock" aria-label="Show decisions"></button>
 <script>
 /* RULES: pure functions, no page access. Draft content: needs named clinician approval. */
-const RULES_VERSION = 'V4.0-draft';
+const RULES_VERSION = 'V4.6-draft';
 const APPROVAL = 'Not yet clinically approved';
 const PROTOCOL = 'Dose and duration: per facility protocol.';
 
@@ -110,13 +124,13 @@ const F = (id,label,extra={}) => Object.assign({id,label},extra);
 const COMORB = [F('cm_diabetes','Diabetes'),F('cm_immuno','Immunosuppression (HIV with low CD4, chemotherapy, long-term steroids)'),F('cm_lung','Chronic lung disease or asthma'),F('cm_heart','Heart disease'),F('cm_renal','Kidney disease'),F('cm_liver','Liver disease'),F('cm_sickle','Sickle cell disease')];
 const DANGER = [F('d_airway','Airway compromise, stridor or drooling'),F('d_breath','Severe breathing difficulty'),F('d_shock','Shock or poor perfusion'),F('d_conscious','Altered consciousness'),F('d_mening','Neck stiffness or other meningism'),F('d_convulse','Convulsions'),F('d_bleed','Unexplained bleeding')];
 const VHF = [F('v_symptom','Any of: malaise, fever, headache, sore throat, cough, nausea, vomiting, diarrhoea, muscle pain, chest pain, hearing loss'),F('v_rodent','Contact with rodents, their urine or droppings'),F('v_contact','Contact with a probable or confirmed Lassa, Ebola or other VHF case in the last 21 days'),F('v_travel','Travel to an Ebola or other VHF outbreak area in the last 21 days'),F('v_noresp','Fever not responding after 48–72 hours of treatment for malaria and other common causes')];
-const MAL_HIST = [F('m_chills','Chills or rigors'),F('m_headache','Headache'),F('m_myalgia','Muscle or joint pain'),F('m_weak','Weakness'),F('m_vomit','Vomiting'),F('m_nooral','Cannot keep oral medicines down'),F('m_prevam','Antimalarial taken in the last 4 weeks')];
+const MAL_HIST = [F('m_chills','Chills or rigors'),F('m_headache','Headache'),F('m_myalgia','Muscle or joint pain'),F('m_weak','Weakness'),F('m_vomit','Vomiting'),F('m_nooral','Cannot keep oral medicines down')];
 const MAL_SEVERE = [F('s_prostr','Prostration (cannot sit or walk unaided)'),F('s_convulse','Repeated convulsions'),F('s_resp','Respiratory distress or pulmonary oedema'),F('s_shock','Shock'),F('s_bleed','Significant bleeding'),F('s_jaundice','Jaundice'),F('s_dark','Dark or cola-coloured urine'),F('s_renal','Low urine output or renal impairment'),F('s_acid','Acidosis or raised lactate'),F('s_anaemia','Severe anaemia'),F('s_hyperpara','Hyperparasitaemia')];
 const FLU_HIST = [F('i_chills','Chills'),F('i_cough','Cough'),F('i_throat','Sore throat'),F('i_nasal','Runny or blocked nose'),F('i_headache','Headache'),F('i_myalgia','Muscle pain'),F('i_fatigue','Fatigue'),F('i_exposure','Recent contact with influenza-like illness'),F('i_severe','Severe or progressive illness, or needs admission')];
 
 /* Antibiotic pathways. danger: any present finding makes it urgent. */
 const P = {
- sore:{name:'Sore throat or tonsillitis',fields:[F('exudate','Tonsillar exudate or swelling'),F('nodes','Tender front neck nodes'),F('nocough','No cough'),F('viral','Prominent cough, runny nose, hoarseness, red eyes or mouth ulcers'),F('peri','Trismus, muffled voice, uvula pushed aside or one-sided severe swelling',{danger:1}),F('toxic','Toxic, or cannot swallow fluids',{danger:1})],
+ sore:{name:'Sore throat or tonsillitis',fields:[F('exudate','Tonsillar exudate or swelling'),F('nodes','Tender front neck nodes'),F('nocough','No cough'),F('viral','Prominent cough, runny nose, hoarseness, red eyes or mouth ulcers'),F('peri','Trismus, muffled voice, uvula pushed aside or one-sided severe swelling',{danger:1,defer:1}),F('toxic','Toxic, or cannot swallow fluids',{danger:1})],
   test:{id:'radt',label:'Rapid strep test',opts:['Not done','Positive','Negative']},
   decide(f,c){ if(f.viral==='y')return R('not','Viral features make bacterial pharyngitis unlikely.');
    if(c.fever===undefined||['exudate','nodes','nocough','viral'].some(k=>!f[k]))return R('open','Record fever, exudate, neck nodes, cough and viral features to score.');
@@ -126,9 +140,9 @@ const P = {
    if(f.radt==='Negative')return R('not',t+'Strep test negative.');
    if(s<=3)return R('test',t+'Do a rapid strep test; treat if positive.');
    return R('maybe',t+'Test if possible. If unavailable, follow the approved high-score pathway. The score does not prove bacteria.');}},
- sinus:{name:'Acute sinusitis',fields:[F('persist','10 days or more without improvement'),F('severe','Fever 39°C or more with purulent discharge or face pain for 3–4 days'),F('double','Improved, then clearly worse'),F('orbital','Eye swelling, painful or limited eye movement, vision change, severe frontal headache or neurological signs',{danger:1}),F('toxic','Very unwell',{danger:1})],
+ sinus:{name:'Acute sinusitis',fields:[F('persist','10 days or more without improvement'),F('severe','Fever 39°C or more with purulent discharge or face pain for 3–4 days'),F('double','Improved, then clearly worse'),F('orbital','Eye swelling, painful or limited eye movement, vision change, severe frontal headache or neurological signs',{danger:1,defer:1}),F('toxic','Very unwell',{danger:1})],
   decide(f){return ['persist','severe','double'].some(k=>f[k]==='y')?R('maybe','Bacterial pattern present. Choose immediate or delayed antibiotic by severity and comorbidity.'):R('not','No bacterial pattern. Most early sinusitis is viral.');}},
- cellulitis:{name:'Cellulitis or erysipelas',fields:[F('erythema','Spreading redness'),F('warm','Local warmth'),F('tender','Tenderness or pain'),F('swelling','Swelling'),F('portal','Wound, ulcer or skin break'),F('mimic','Mainly itch, such as a bite reaction'),F('purulence','Pus or fluctuant collection'),F('necrosis','Pain out of proportion, rapid spread, blisters, dusky or dead skin',{danger:1}),F('systemic','Fever, rigors or systemically unwell',{danger:1})],
+ cellulitis:{name:'Cellulitis or erysipelas',fields:[F('erythema','Spreading redness'),F('warm','Local warmth'),F('tender','Tenderness or pain'),F('swelling','Swelling'),F('portal','Wound, ulcer or skin break'),F('mimic','Mainly itch, such as a bite reaction'),F('purulence','Pus or fluctuant collection'),F('necrosis','Pain out of proportion, rapid spread, blisters, dusky or dead skin',{danger:1}),F('systemic','Fever, rigors or systemically unwell',{sev:1})],
   decide(f){ if(f.erythema==='y'&&f.warm==='y'&&f.tender==='y')return R('yes','Spreading redness, warmth and tenderness support cellulitis.'+(f.purulence==='y'?' Pus present: assess for drainage.':''));
    if(f.purulence==='y')return R('test','Pus present: assess for an abscess that needs drainage.');
    if(f.mimic==='y'&&f.warm!=='y'&&f.tender!=='y')return R('not','Looks more like a bite or allergic reaction. Review if it spreads or becomes warm or tender.');
@@ -138,11 +152,11 @@ const P = {
    if(f.fluctuant==='y')return extra?R('yes','Drain the abscess. Antibiotic also indicated: spread, systemic illness, multiple lesions or immunosuppression.'):R('not','Drainage is the treatment for a small uncomplicated abscess.','Arrange drainage and review.');
    if(f.systemic==='y'||c.fever)return R('test','Systemic illness with no drainable collection is unexplained. Reassess today for deep infection or another source.');
    return R('not','No drainable collection found.','Review if it develops.');}},
- impetigo:{name:'Impetigo',fields:[F('honey','Honey-coloured crusts or typical pustules'),F('widespread','Widespread, many lesions or outbreak'),F('uncertain','Atypical, another diagnosis likely'),F('systemic','Systemic illness, cellulitis or rapid progression',{danger:1})],
+ impetigo:{name:'Impetigo',fields:[F('honey','Honey-coloured crusts or typical pustules'),F('widespread','Widespread, many lesions or outbreak'),F('uncertain','Atypical, another diagnosis likely'),F('systemic','Systemic illness, cellulitis or rapid progression',{sev:1})],
   decide(f){ if(f.uncertain==='y')return R('test','Atypical lesions: reconsider the diagnosis.');
    if(f.honey==='y')return R('yes',f.widespread==='y'?'Widespread impetigo: systemic treatment may be needed.':'Limited impetigo: topical treatment; avoid unnecessary systemic antibiotic.');
    return R('not','Typical impetigo pattern absent.');}},
- paronychia:{name:'Paronychia',fields:[F('fold','Painful, red, swollen nail fold'),F('pus','Pus or abscess'),F('spread','Redness beyond the nail fold'),F('herpetic','Grouped vesicles (possible herpetic whitlow)'),F('systemic','Fever or systemic illness',{danger:1})],
+ paronychia:{name:'Paronychia',fields:[F('fold','Painful, red, swollen nail fold'),F('pus','Pus or abscess'),F('spread','Redness beyond the nail fold'),F('herpetic','Grouped vesicles (possible herpetic whitlow)'),F('systemic','Fever or systemic illness',{sev:1})],
   decide(f){ if(f.herpetic==='y')return R('not','Suggests herpetic whitlow. Do not incise. Confirm and manage as herpes.');
    if(f.spread==='y')return R('yes','Infection spreads beyond the nail fold. Check for a collection.');
    if(f.pus==='y')return R('not','Drain the collection; antibiotic not routine if localised.');
@@ -152,20 +166,22 @@ const P = {
   decide(f){ if(f.bulge==='y'||f.otorrhoea==='y')return (f.unwell==='y'||f.otorrhoea==='y')?R('yes','Confirmed otitis media with discharge or systemic illness.'):R('maybe','Mild case: analgesia and observation, or delayed antibiotic.');
    if(f.unwell==='y')return R('test','Very unwell but the ear does not explain it. Reassess today for another source.');
    return R('not','Otitis media not confirmed. Redness alone is not enough.');}},
- oe:{name:'Otitis externa',fields:[F('canal','Swollen or inflamed ear canal'),F('tragus','Pain on tragus pressure or moving the ear'),F('discharge','Discharge or itch'),F('spread','Cellulitis beyond the canal'),F('highrisk','Diabetes or immunosuppression with severe or persistent pain',{danger:1}),F('systemic','Fever or systemic illness',{danger:1})],
+ oe:{name:'Otitis externa',fields:[F('canal','Swollen or inflamed ear canal'),F('tragus','Pain on tragus pressure or moving the ear'),F('discharge','Discharge or itch'),F('spread','Cellulitis beyond the canal'),F('highrisk','Diabetes or immunosuppression with severe or persistent pain',{danger:1}),F('systemic','Fever or systemic illness',{sev:1})],
   decide(f){ if(f.spread==='y')return R('yes','Extension beyond the canal: systemic antibiotic and review.');
    if(f.canal==='y'&&f.tragus==='y')return R('not','Treat with topical drops; no routine oral antibiotic. Check the drum first.');
    return R('open','Otitis externa not confirmed. Look for another cause of ear pain.');}},
- cystitis:{name:'Uncomplicated cystitis',fields:[F('dysuria','Painful urination'),F('frequency','Frequency or urgency'),F('suprapubic','Lower abdominal discomfort'),F('vaginal','Vaginal discharge or irritation'),F('recurrent','Recurrent, failed treatment or urinary abnormality'),F('flank','Flank pain or renal angle tenderness',{danger:1}),F('vomit','Vomiting or systemic illness',{danger:1})],
+ cystitis:{name:'Cystitis (lower urinary symptoms)',fields:[F('dysuria','Painful urination'),F('frequency','Frequency or urgency'),F('suprapubic','Lower abdominal discomfort'),F('vaginal','Vaginal discharge or irritation'),F('recurrent','Recurrent, failed treatment or urinary abnormality'),F('flank','Flank pain or renal angle tenderness'),F('vomit','Vomiting',{mild:1}),F('noretain','Cannot keep oral fluids or medicines down',{sev:1}),F('toxic','Systemic toxicity or suspected sepsis',{danger:1})],
   decide(f,c){ if(c.sex!=='Female')return R(c.sex?'test':'open',c.sex?'Not an uncomplicated pathway in men. Culture urine and use the male UTI protocol.':'Record sex before using this pathway.');
-   if(c.fever)return R('urgent','Fever with urinary symptoms: assess for upper UTI and obtain a culture.');
+   const n=['dysuria','frequency','suprapubic'].filter(k=>f[k]==='y').length, upper=f.flank==='y'||c.fever;
+   if(upper&&(n||(f.flank==='y'&&c.fever)))return R('yes','Suspected upper UTI (pyelonephritis), not uncomplicated cystitis: '+(f.flank==='y'?'flank pain':'fever')+(f.flank==='y'&&c.fever?' and fever':'')+' with urinary features.',upperNext(c));
+   if(upper)return R('test','Fever or flank pain without typical urinary symptoms: do a urinalysis and look for another cause such as a stone or another infection.');
    if(f.recurrent==='y')return R('test','Complicated or recurrent: culture and review past results.');
    if(f.vaginal==='y')return R('test','Vaginal symptoms: assess for vaginitis or STI first.');
-   return ['dysuria','frequency','suprapubic'].filter(k=>f[k]==='y').length>=2?R('yes','Typical lower urinary symptoms without upper-tract features.'):R('not','Too few typical symptoms. Consider urinalysis or culture.');}},
- pyelo:{name:'Suspected pyelonephritis',fields:[F('flank','Flank pain or renal angle tenderness'),F('urinary','Painful or frequent urination'),F('vomit','Vomiting or cannot take oral medicine',{danger:1}),F('obstruct','Obstruction, stone, retention or low urine output',{danger:1})],
-  decide(f,c){ if(c.fever&&(f.flank==='y'||f.urinary==='y'))return R('yes','Upper UTI likely. Take urine culture first if it causes no delay.','Check renal function and fitness for outpatient care.');
+   return n>=2?R('yes','Typical lower urinary symptoms without upper-tract features: uncomplicated cystitis.'):R('not','Too few typical symptoms. Consider urinalysis or culture.');}},
+ pyelo:{name:'Suspected pyelonephritis',fields:[F('flank','Flank pain or renal angle tenderness'),F('urinary','Painful or frequent urination'),F('vomit','Vomiting',{mild:1}),F('noretain','Cannot keep oral fluids or medicines down',{sev:1}),F('obstruct','Obstruction, stone, retention or low urine output',{sev:1}),F('toxic','Systemic toxicity or suspected sepsis',{danger:1})],
+  decide(f,c){ if((c.fever&&(f.flank==='y'||f.urinary==='y'))||(f.flank==='y'&&f.urinary==='y'))return R('yes','Upper UTI likely: '+(c.fever?'fever with ':'')+'flank pain or urinary symptoms.',upperNext(c)+(f.noretain==='y'||f.obstruct==='y'?' Oral treatment may not be suitable: consider parenteral treatment and observation.':''));
    return R('open','Pyelonephritis not established. Test urine and consider other causes.');}},
- urethritis:{name:'Urethritis',fields:[F('discharge','Mucopurulent or purulent discharge'),F('dysuria','Painful urination or irritation'),F('exposure','Sexual exposure or partner with STI'),F('objective','Inflammation on microscopy or urine test'),F('torsion','Acute testicular pain or swelling',{danger:1}),F('systemic','Fever or severe pelvic pain',{danger:1})],
+ urethritis:{name:'Urethritis',fields:[F('discharge','Mucopurulent or purulent discharge'),F('dysuria','Painful urination or irritation'),F('exposure','Sexual exposure or partner with STI'),F('objective','Inflammation on microscopy or urine test'),F('torsion','Acute testicular pain or swelling',{danger:1,defer:1,msg:'Exclude testicular torsion now. Do not wait for tests.'}),F('systemic','Fever or severe pelvic pain',{sev:1})],
   decide(f){ if(f.discharge==='y'||f.objective==='y')return R('yes','Objective urethritis. Test for gonorrhoea and chlamydia, treat by STI protocol.','Treat partners; offer STI screening.');
    if(f.dysuria==='y'&&f.exposure==='y')return R('test','Possible STI: test first, unless follow-up is unlikely.');
    return R('not','Urethritis not established.');}},
@@ -173,50 +189,49 @@ const P = {
   decide(f,c){ if(c.sex==='Female')return R('test','Check the pathway: recorded sex is female.');
    if(c.fever&&(f.urinary==='y'||f.perineal==='y'))return R('yes','Acute bacterial prostatitis suspected. Culture urine and treat promptly.','Avoid prostatic massage.');
    return R('open','Prostatitis not established. Test urine.');}},
- epididymitis:{name:'Epididymitis or acute scrotal pain',fields:[F('sudden','Sudden severe pain or high-riding testis',{danger:1,msg:'Exclude torsion now. Do not wait for tests.'}),F('swelling','One-sided swelling or epididymal tenderness'),F('discharge','Discharge or urinary symptoms'),F('sti','STI risk')],
+ epididymitis:{name:'Epididymitis or acute scrotal pain',fields:[F('sudden','Sudden severe pain or high-riding testis',{danger:1,defer:1,msg:'Exclude torsion now. Do not wait for tests.'}),F('swelling','One-sided swelling or epididymal tenderness'),F('discharge','Discharge or urinary symptoms'),F('sti','STI risk')],
   decide(f,c){ if(c.fever)return R('test','Fever with scrotal pain: examine urgently today and exclude torsion and abscess.');
    if(f.swelling==='y')return R('yes','Epididymitis likely once torsion is excluded. Send urine and STI tests.');
    return R('open','Diagnosis not established. Examine before prescribing.');}},
  pneumonia:{name:'Community-acquired pneumonia',fields:[F('clinical','Clinical pneumonia: cough, fever or breathlessness with focal chest signs'),F('confusion','New confusion'),F('hypoxia','Low oxygen saturation or respiratory distress',{danger:1}),F('sepsis','Shock or sepsis concern',{danger:1})],
   decide(f,c){ const v=c.v, confused=f.confusion==='y'||c.confused;
    const have=v.rr&&v.sbp&&v.dbp&&c.age; let s=(confused?1:0)+(v.rr>=30?1:0)+((v.sbp&&v.sbp<90)||(v.dbp&&v.dbp<=60)?1:0)+(c.age>=65?1:0);
-   const t=have?`CRB65 ${s}/4. `:'CRB65 incomplete: record respiratory rate and blood pressure. ';
-   if(s>=2)return R('urgent',t+'Severity needs hospital assessment.');
-   if(f.clinical==='y')return R('yes',t+(s===1?'Consider hospital assessment.':'Outpatient care if SpO₂, intake and follow-up are satisfactory.')+' CRB65 does not show bacterial cause.');
-   if(f.clinical==='n')return R('not','Pneumonia not clinically established.');
-   return R('open','Decide whether there is clinical pneumonia.');}},
+   const t=have?`CRB65 ${s}/4. `:'CRB65 incomplete: record respiratory rate and blood pressure. ', u=s>=2?2:(s===1?1:0);
+   if(f.clinical==='y')return R('yes',t+'Antibiotic indicated for clinical pneumonia. '+(s>=2?'Severity needs hospital assessment.':s===1?'Consider hospital assessment.':'Outpatient care if SpO₂, intake and follow-up are satisfactory.')+' CRB65 does not show bacterial cause.','',u);
+   if(f.clinical==='n')return R('not','Pneumonia not clinically established.','',u);
+   return R('open',t+'Decide whether there is clinical pneumonia.','',u);}},
  diarrhoea:{name:'Acute diarrhoea or dysentery',fields:[F('blood','Blood in stool'),F('cramps','Cramps or tenesmus'),F('watery','Profuse watery stool'),F('travel','Recent travel with high fever or severe illness'),F('dehydr','Moderate or severe dehydration, or cannot drink',{danger:1,msg:'Urgent rehydration and assessment.'}),F('sepsis','Toxic or shocked',{danger:1})],
   decide(f,c){ if(f.blood==='y')return R('test',(c.fever||f.cramps==='y')?'Possible dysentery: stool test; antibiotic only for selected syndromes and risk groups.':'Blood in stool: investigate before treating.');
    if(c.immuno||f.travel==='y')return R('test','Higher risk: get targeted stool tests.');
    return R('not','Most watery diarrhoea is self-limiting.','Oral rehydration and dehydration advice.');}},
- vaginal:{name:'Vaginal discharge or pelvic symptoms',fields:[F('pelvic','Pelvic or lower abdominal pain'),F('cmt','Cervical motion, uterine or adnexal tenderness'),F('mucopus','Mucopurulent cervical discharge or STI contact'),F('itch','Itch or vulval irritation'),F('odour','Fishy odour or thin discharge'),F('bleeding','Heavy or abnormal bleeding, severe pain or fainting',{danger:1,msg:'Exclude pregnancy, including ectopic. Urgent assessment.'})],
+ vaginal:{name:'Vaginal discharge or pelvic symptoms',fields:[F('pelvic','Pelvic or lower abdominal pain'),F('cmt','Cervical motion, uterine or adnexal tenderness'),F('mucopus','Mucopurulent cervical discharge or STI contact'),F('itch','Itch or vulval irritation'),F('odour','Fishy odour or thin discharge'),F('bleeding','Heavy or abnormal bleeding, severe pain or fainting',{danger:1,defer:1,msg:'Exclude pregnancy, including ectopic. Urgent assessment.'})],
   decide(f,c){ if(c.sex!=='Female')return R('open','Record sex as female to use this pathway.');
-   if(f.pelvic==='y'&&c.fever)return R('urgent','Pelvic pain with fever: assess for complicated PID.');
+   if(f.pelvic==='y'&&c.fever)return f.cmt==='y'?R('yes','Pelvic pain, fever and tenderness: treat as presumptive PID. Do a pregnancy test and STI tests.','Assess for complicated PID.',2):R('test','Pelvic pain with fever: examine today and assess for complicated PID.','',2);
    if(f.cmt==='y')return R('yes','Treat as presumptive PID. Do a pregnancy test and STI tests.');
    if(f.pelvic==='y')return R('test','Pelvic pain: examine for PID today, even without fever.');
    if(f.mucopus==='y')return R('maybe','Cervicitis or STI: test; treat by risk and follow-up.');
    if(f.itch==='y'||f.odour==='y')return R('test','Possible vaginitis: identify the cause. Treatments differ.');
    return R('open','Cause not established. Examine and test.');}},
- dental:{name:'Dental abscess',fields:[F('local','Local dental pain, swelling or gum collection'),F('spread','Facial swelling or cellulitis'),F('systemic','Fever or systemic illness'),F('airway','Trismus, floor-of-mouth swelling or difficulty swallowing',{danger:1})],
+ dental:{name:'Dental abscess',fields:[F('local','Local dental pain, swelling or gum collection'),F('spread','Facial swelling or cellulitis'),F('systemic','Fever or systemic illness'),F('airway','Trismus, floor-of-mouth swelling or difficulty swallowing',{danger:1,defer:1})],
   decide(f,c){ if(f.spread==='y'||f.systemic==='y'||c.fever)return R('yes','Spreading or systemic infection. Also needs urgent dental drainage.');
    if(f.local==='y')return R('not','Local abscess: dental drainage is the treatment.','Arrange urgent dental care.');
    return R('open','Dental abscess not established.');}},
- conjunctivitis:{name:'Conjunctivitis',fields:[F('discharge','Sticky mucopurulent discharge'),F('itch','Itch, both eyes watery or allergy'),F('viral','Watery with cold symptoms'),F('redflag','Eye pain, light sensitivity, reduced vision, corneal opacity, trauma or painful contact-lens eye',{danger:1,msg:'Urgent eye assessment.'})],
+ conjunctivitis:{name:'Conjunctivitis',fields:[F('discharge','Sticky mucopurulent discharge'),F('itch','Itch, both eyes watery or allergy'),F('viral','Watery with cold symptoms'),F('redflag','Eye pain, light sensitivity, reduced vision, corneal opacity, trauma or painful contact-lens eye',{danger:1,defer:1,msg:'Urgent eye assessment.'})],
   decide(f){ if(f.itch==='y'||f.viral==='y')return R('not','Allergic or viral more likely.');
    if(f.discharge==='y')return R('maybe','Possibly bacterial; many settle. Consider delayed topical antibiotic.');
    return R('not','Bacterial conjunctivitis not supported.');}},
- diabeticfoot:{name:'Diabetic foot infection',fields:[F('swell','Swelling or induration'),F('red','Redness'),F('warm','Warmth'),F('pain','Tenderness or pain'),F('pus','Purulent discharge'),F('wide','Redness 2 cm or more from the wound',{danger:1}),F('deep','Deep abscess, gangrene, exposed bone or suspected osteomyelitis',{danger:1}),F('systemic','Fever or systemic toxicity',{danger:1}),F('ischaemia','Poor perfusion, necrosis or rapid change',{danger:1})],
+ diabeticfoot:{name:'Diabetic foot infection',fields:[F('swell','Swelling or induration'),F('red','Redness'),F('warm','Warmth'),F('pain','Tenderness or pain'),F('pus','Purulent discharge'),F('wide','Redness 2 cm or more from the wound',{danger:1}),F('deep','Deep abscess, gangrene, exposed bone or suspected osteomyelitis',{danger:1}),F('systemic','Fever or systemic toxicity',{sev:1}),F('ischaemia','Poor perfusion, necrosis or rapid change',{danger:1})],
   decide(f){const n=['swell','red','warm','pain','pus'].filter(k=>f[k]==='y').length;
    return n>=2?R('yes',`Mild infection: ${n} local signs. Check depth and perfusion; send tissue specimen.`,'Follow the diabetic foot protocol; review closely.'):R('not','Fewer than two local signs. Do not treat colonisation.','Reassess depth and perfusion.');}}
 };
 
-function R(state,reason,next){return {state,reason,next:next||''};}
+function R(state,reason,next,urg){return {state,reason,next:next||'',urg:urg||0};}
 const RANK={urgent:6,yes:5,test:4,maybe:3,open:2,not:1};
 const RANGES={temp:[30,45],hr:[20,250],sbp:[50,260],dbp:[20,160],rr:[5,80],spo2:[50,100],glucose:[0.5,50],gcs:[3,15]};
 function vitals(raw){const v={},bad=[];for(const k in RANGES){const s=raw[k];if(s===undefined||s==='')continue;const n=Number(s);if(!isFinite(n)||n<RANGES[k][0]||n>RANGES[k][1])bad.push(k);else v[k]=n;}
  if(v.sbp&&v.dbp&&v.dbp>=v.sbp){bad.push('dbp');delete v.dbp;}return {v,bad};}
 
-/* state s: {age,sex,preg,consciousness,vit:{},f:{id:'y'|'n'}, sel:{id:true}, path:{pid:{field:value}}, rdt,micro,qbc,fluTest,fluResult,onsetDays} */
+/* state s: {age,sex,preg,consciousness,vit:{},f:{id:'y'|'n'}, sel:{id:true}, path:{pid:{field:value}}, rdt,micro,qbc,onsetDays} */
 const BANDS={temp:['Temperature °C',[['Below 36',35.5],['36–37.4',36.8],['37.5–37.9',37.7],['38 or more',38.5]]],
  hr:['Pulse /min',[['Below 50',45],['50–120',80],['Above 120',130]]],
  sbp:['Systolic BP',[['Below 80',75],['80–89',85],['90–179',120],['180 or more',190]]],
@@ -225,19 +240,49 @@ const BANDS={temp:['Temperature °C',[['Below 36',35.5],['36–37.4',36.8],['37.
  spo2:['SpO₂ %',[['Below 92',90],['92–93',93],['94 or more',97]]],
  glucose:['Glucose mmol/L',[['Below 2.2',2],['2.2 or more',5]]]};
 const bandText=(s,k)=>{const b=BANDS[k][1].find(o=>o[1]===s.vit[k]);return b?b[0]:''};
+const isYes=v=>v==='Yes'||v==='y'||v===true;
+const malOn=s=>!!(s.sel&&s.sel.malaria)||!!(s.f&&s.f.fever==='y')||Number((s.vit||{}).temp)>=37.5;
+/* Antiviral advice is configurable and pending local clinical approval. */
+const AV_CFG={enabled:true,windowDays:2,severeDrug:'oseltamivir',highRiskDrug:'baloxavir'};
+const URG=['routine','prompt review','urgent assessment','emergency'];
+const upperNext=c=>'Send urine for culture, but do not delay treatment. Before choosing outpatient care, check severity, ability to take oral medicine, obstruction, renal function'+(c.cmRisk&&c.cmRisk.length?' and comorbidity ('+c.cmRisk.join(', ')+')':' and comorbidity')+'. Flank pain alone is not a reason to admit.';
+
+/* Symptom-first assessment. Rule-based and transparent: ticked symptoms link to candidate pathways;
+   the answers then show how well each pathway fits. The clinician confirms the pathways. Pending clinical approval. */
+const SYMPTOMS=[['fever','Fever'],['chills','Chills or rigors'],['headache','Headache'],['myalgia','Muscle or joint pain'],['fatigue','Fatigue or weakness'],['vomit','Nausea or vomiting'],['appetite','Poor appetite'],['abdo','Abdominal pain or epigastric discomfort'],['jaundice','Yellow eyes or jaundice'],['throat','Sore throat or painful swallowing'],['cough','Cough'],['breath','Breathlessness or chest pain on breathing'],['nose','Blocked or runny nose, or facial pain'],['ear','Ear pain or discharge'],['eye','Red or sticky eye'],['dysuria','Painful or frequent urination'],['flank','Flank or loin pain'],['diarr','Diarrhoea'],['skin','Red, hot, swollen or painful skin'],['wound','Wound, bite or burn'],['lump','Skin lump or boil'],['crust','Crusted or weeping sores'],['nail','Painful swollen nail fold'],['foot','Foot wound or ulcer'],['tooth','Toothache or swollen gum'],['disch','Genital discharge'],['pelvic','Lower abdominal or pelvic pain'],['scrot','Testicular pain or swelling'],['perin','Perineal pain or difficulty passing urine'],['cough2w','Cough over 2 weeks, weight loss or night sweats']];
+const SYMLABEL=Object.fromEntries(SYMPTOMS);
+const SYMLINK=[['fever','malaria'],['fever','flu'],['chills','malaria'],['chills','flu'],['headache','malaria'],['headache','flu'],['myalgia','malaria'],['myalgia','flu'],['fatigue','malaria'],['fatigue','flu'],['vomit','malaria'],['appetite','malaria',{fever:1}],['appetite','flu',{fever:1}],['abdo','malaria',{fever:1}],['jaundice','malaria'],['wound','cellulitis'],['wound','abscess'],['throat','sore'],['throat','flu'],['cough','pneumonia'],['cough','flu'],['breath','pneumonia'],['nose','sinus'],['nose','flu'],
+ ['ear','aom'],['ear','oe'],['eye','conjunctivitis'],['dysuria','cystitis',{sex:'Female'}],['dysuria','urethritis',{sex:'Male'}],['dysuria','prostatitis',{sex:'Male',fever:1}],['dysuria','pyelo',{fever:1}],
+ ['flank','pyelo'],['flank','cystitis',{sex:'Female'}],['diarr','diarrhoea'],['skin','cellulitis'],['skin','abscess'],['lump','abscess'],['crust','impetigo'],['nail','paronychia'],['foot','diabeticfoot'],['tooth','dental'],
+ ['disch','urethritis',{sex:'Male'}],['disch','vaginal',{sex:'Female'}],['pelvic','vaginal',{sex:'Female'}],['scrot','epididymitis',{sex:'Male'}],['scrot','urethritis',{sex:'Male'}],['perin','prostatitis',{sex:'Male'}]];
+/* ticking a symptom answers the matching question, so it is not asked twice */
+const PREFILL={chills:[['f','i_chills']],headache:[['f','i_headache']],myalgia:[['f','i_myalgia']],fatigue:[['f','i_fatigue']],vomit:[['f','m_vomit']],cough:[['f','i_cough']],throat:[['f','i_throat']],nose:[['f','i_nasal']],dysuria:[['cystitis','dysuria'],['pyelo','urinary'],['prostatitis','urinary']],flank:[['cystitis','flank']],skin:[['cellulitis','erythema']],nail:[['paronychia','fold']],disch:[['urethritis','discharge']],scrot:[['epididymitis','swelling']],perin:[['prostatitis','perineal']],pelvic:[['vaginal','pelvic']]};
+const SYMNOTE={abdo:'Abdominal pain: this tool has no typhoid, H. pylori or surgical-abdomen pathway. Examine and decide separately.',jaundice:'Jaundice: also consider hepatitis and sickle cell disease. Check for severe malaria features.',cough2w:'Cough over 2 weeks with weight loss or night sweats: assess for TB and offer HIV testing before any repeat antibiotic course.',appetite:'Poor appetite is non-specific. Look for a source of infection.',fatigue:'Fatigue is non-specific. Consider anaemia, diabetes and chronic infection as well as malaria.'};
+const SUPTXT={supported:'Fits your answers',possible:'Possible',unclear:'Needs more answers',unlikely:'Unlikely from your answers'};
+function candidates(s){const m=new Map(), has=id=>id==='fever'?((s.f&&s.f.fever==='y')||Number((s.vit||{}).temp)>=37.5):!!(s.sym&&s.sym[id]), fev=has('fever');
+ SYMLINK.forEach(([sy,k,o])=>{o=o||{};if(!has(sy)||(o.sex&&s.sex&&s.sex!==o.sex)||(o.fever&&!fev))return;if(!m.has(k))m.set(k,[]);if(!m.get(k).includes(SYMLABEL[sy]))m.get(k).push(SYMLABEL[sy]);});
+ return m;}
+const candSig=()=>[...candidates(S).keys()].sort().join();
 function evaluate(s){
  const f=s.f||{}, sel=s.sel||{}, {v,bad}=vitals(s.vit||{});
  if(s.age&&!(Number(s.age)>0&&Number(s.age)<=120))bad.push('age');
  if(s.onsetDays&&!(Number(s.onsetDays)>=0))bad.push('onsetDays');
- /* answers from a deselected pathway must not count */
- if(!sel.malaria)s={...s,rdt:'',micro:'',qbc:''};
+ const malActive=malOn(s);
+ if(!malActive)s={...s,rdt:'',micro:'',qbc:''};
  const age=Number(s.age)>0&&Number(s.age)<=120?Number(s.age):null;
- const child=age!==null&&age<18, pregnant=s.sex==='Female'&&s.preg==='Yes', adultRules=age!==null&&!child&&!pregnant;
+ const female=s.sex==='Female';
+ const child=age!==null&&age<18, pregnant=female&&s.preg==='Yes', pregUnsure=female&&s.preg==='Unsure';
+ const adultRules=age!==null&&!child&&!pregnant&&!pregUnsure;
  const fever=(f.fever==='y'||v.temp>=38)?true:(f.fever==='n'||v.temp!==undefined)?false:undefined;
  const feverMal=fever||v.temp>=37.5;
  const confused=(s.consciousness&&s.consciousness!=='Alert')||(v.gcs!==undefined&&v.gcs<15);
  const immuno=f.cm_immuno==='y';
+ const cmRisk=COMORB.filter(c=>f[c.id]==='y').map(c=>c.label.split(' (')[0].toLowerCase());
+ const cmAssessed=cmRisk.length>0||!!s.cmNone;
+ const recentAm=isYes(s.prevAm), recentAbx=isYes(s.prevAbx);
 
+ /* clinical urgency is tracked on its own and never decides a drug */
+ const urg=[], U=(level,why)=>urg.push({level,why});
  const safety=[], emergencies=[];
  DANGER.forEach(d=>{if(f[d.id]==='y')emergencies.push(d.label)});
  if(v.spo2<92)emergencies.push('SpO₂ below 92%');
@@ -245,115 +290,172 @@ function evaluate(s){
  if(!child&&v.rr>=30)emergencies.push('Respiratory rate 30 or more');
  if(v.glucose<2.2)emergencies.push('Glucose below 2.2 mmol/L');
  if(confused&&f.d_conscious!=='y')emergencies.push('Not fully alert');
+ emergencies.forEach(e=>U(3,e));
 
  const anySym=f.v_symptom==='y'||feverMal||[...MAL_HIST.slice(0,5),...FLU_HIST.slice(0,7)].some(x=>f[x.id]==='y');
  const exposed=f.v_rodent==='y'||f.v_contact==='y'||f.v_travel==='y';
  const vhf=f.d_bleed==='y'||f.s_bleed==='y'&&fever===true||(exposed&&(anySym||f.v_symptom!=='n'))||(f.v_noresp==='y');
- if(vhf)safety.push({level:'isolate',title:'Isolate and notify',text:'Possible viral haemorrhagic fever. Use infection prevention precautions, notify and follow the NCDC protocol. A positive malaria test does not rule this out.'});
+ if(vhf){safety.push({level:'isolate',title:'Isolate and notify',text:'Possible viral haemorrhagic fever. Use infection prevention precautions, notify and follow the NCDC protocol. A positive malaria test does not rule this out.'});U(3,'Possible viral haemorrhagic fever');}
 
+ /* bacterial pathways: antibiotic decision (state) and urgency (level) are separate */
  const paths=Object.keys(P).filter(k=>sel[k]).map(k=>{
   const p=P[k], pf=(s.path&&s.path[k])||{};
-  const hits=p.fields.filter(x=>x.danger&&pf[x.id]==='y');
+  const on=p.fields.filter(x=>pf[x.id]==='y');
+  const hits=on.filter(x=>x.danger), sevs=on.filter(x=>x.sev), milds=on.filter(x=>x.mild);
   const unasked=p.fields.filter(x=>!pf[x.id]);
   let r;
-  if(hits.length)r=R('urgent',(hits.find(h=>h.msg)||{}).msg||'Danger sign present: '+hits.map(h=>h.label.toLowerCase()).join('; ')+'.');
-  else if(!adultRules)r=R('open',age===null?'Enter age before using adult rules.':child?'Child: use the paediatric pathway. Adult rules not applied.':'Pregnancy: use the obstetric pathway. Adult rules not applied.');
-  else{ r=p.decide(pf,{age,sex:s.sex,fever,v,confused,immuno});
+  if(!adultRules)r=R('open',age===null?'Enter age before using adult rules.':child?'Child: use the paediatric pathway. Adult rules not applied.':pregnant?'Pregnancy: use the obstetric pathway. Adult rules not applied.':'Pregnancy status unsure: confirm it or do a pregnancy test before applying the adult recommendation.');
+  else{ r=p.decide(pf,{age,sex:s.sex,fever,v,confused,immuno,cmRisk,recentAbx});
    if(r.state==='not'){
      const early=(k==='sore'&&pf.viral==='y')?unasked.filter(x=>x.danger):unasked;
-     if(early.length||fever===undefined)r=R('open',`${r.reason} Not final: ${early.length?early.length+' item'+(early.length>1?'s':'')+' not assessed':'fever not recorded'}.`,r.next);
+     if(early.length||fever===undefined)r=R('open',`${r.reason} Not final: ${early.length?early.length+' item'+(early.length>1?'s':'')+' not assessed':'fever not recorded'}.`,r.next,r.urg);
    }}
-  return {id:k,name:p.name,...r,unasked};
+  const dfr=hits.find(h=>h.defer);
+  if(dfr)r=R('open',(dfr.msg||'Red flag present: urgent assessment first.')+' No antibiotic decision until the cause is clear.','',r.urg);
+  const level=Math.max(r.urg||0,hits.length?3:sevs.length?2:milds.length?1:0);
+  let why='';
+  if(hits.length)why=(hits.find(h=>h.msg)||{}).msg||'Danger sign: '+hits.map(h=>h.label.toLowerCase()).join('; ')+'.';
+  else if(sevs.length)why='Severity feature: '+sevs.map(h=>h.label.toLowerCase()).join('; ')+'.';
+  else if(milds.length)why='Vomiting: check that fluids and oral medicines stay down.';
+  else if(level)why='Severity score raised.';
+  if(level)U(level,p.name+': '+why);
+  return {id:k,name:p.name,...r,unasked,level,why};
+ });
+ paths.forEach(p=>{
+  if(p.level>=3)safety.push({level:'urgent',title:p.name+': urgent assessment',text:p.why});
+  else if(p.level===2)safety.push({level:'info',title:p.name+': needs urgent assessment',text:p.why});
  });
 
  /* malaria */
- const malAsked=sel.malaria||feverMal||s.rdt&&s.rdt!=='Not done'||s.micro&&s.micro!=='Not done'||s.qbc&&s.qbc!=='Not done';
- const pos=s.rdt==='Positive'||s.micro==='Positive'||s.qbc==='Positive';
- const severe=MAL_SEVERE.filter(x=>sel.malaria&&f[x.id]==='y').map(x=>x.label);
- if(sel.malaria){if(confused)severe.push('Impaired consciousness');if(f.d_convulse==='y')severe.push('Convulsions');if(v.glucose<2.2)severe.push('Low glucose');if(v.sbp<80)severe.push('Shock');if(v.spo2<92&&v.rr>30)severe.push('Pulmonary oedema or distress');if(f.d_shock==='y')severe.push('Shock');}
+ const malOrdered=!!(s.labs&&(s.labs.mp||s.labs.rdt));
+ const T={rdt:s.rdt||'',micro:s.micro||'',qbc:s.qbc||''};
+ const posAny=Object.values(T).includes('Positive');
+ const severe=MAL_SEVERE.filter(x=>malActive&&f[x.id]==='y').map(x=>x.label);
+ if(malActive){if(confused)severe.push('Impaired consciousness');if(f.d_convulse==='y')severe.push('Convulsions');if(v.glucose<2.2)severe.push('Low glucose');if(v.sbp<80)severe.push('Shock');if(v.spo2<92&&v.rr>30)severe.push('Pulmonary oedema or distress');if(f.d_shock==='y')severe.push('Shock');}
+ const ACT='Artemisinin-based combination therapy per national guideline. '+PROTOCOL;
+ const amNote=recentAm?` Antimalarial taken in the last ${s.amWeeks||4} weeks.`+(Number(s.amWeeks)>4?' If it was more than 4 weeks ago, RDT antigen persistence is less likely.':''):'';
  let am;
- if(!malAsked&&!severe.length)am=R('open','Malaria not assessed. Add fever / malaria if relevant.');
- else if(severe.length){const neg=s.micro==='Negative';am=R('urgent',`Suspected severe malaria (${[...new Set(severe)].join(', ').toLowerCase()}).`+(neg?' Microscopy negative: also seek another cause.':''),'Parenteral artesunate per protocol and admit or refer. Do not delay for results.');}
- else if(s.micro==='Positive')am=R('yes','Microscopy positive.','Artemisinin-based combination therapy per national guideline. '+PROTOCOL);
- else if(s.micro==='Negative'&&(s.rdt==='Positive'||s.qbc==='Positive'))am=R('test','Results disagree. A positive RDT can persist after treatment. Repeat microscopy and get senior review.');
- else if(s.micro==='Negative')am=R('not','Microscopy negative. Look for other causes and review.');
- else if(s.rdt==='Positive'&&f.m_prevam==='y')am=R('test','RDT positive after recent treatment: antigen may persist. Confirm with microscopy.');
- else if(pos)am=R('yes',(s.rdt==='Positive'?'RDT':'QBC')+' positive.'+(f.m_prevam?'':' Ask about recent antimalarial use.'),'Artemisinin-based combination therapy per national guideline. '+PROTOCOL);
- else if(s.rdt==='Negative')am=R('test','Negative RDT does not exclude malaria.','Get microscopy or repeat, and look for other causes.');
- else am=R('test',(s.rdt==='Invalid'||s.micro==='Invalid')?'Invalid result: repeat the test.':'Test before treating: RDT or microscopy.');
- if(pregnant&&(am.state==='yes'||am.state==='urgent'))am.next='Use trimester-specific guidance with senior review.'+(am.state==='urgent'?' Do not delay urgent artesunate and referral.':'');
+ if(!malActive&&!severe.length)am=R('open','Malaria not assessed. Add fever / malaria if relevant.');
+ else if(severe.length){const neg=T.micro==='Negative';am=R('urgent',`Suspected severe malaria (${[...new Set(severe)].join(', ').toLowerCase()}).`+(neg?' Microscopy negative: also seek another cause.':''),'Parenteral artesunate per protocol and admit or refer. Do not delay for results.');U(3,'Suspected severe malaria');}
+ else if(T.micro==='Positive')am=recentAm?R('yes','Microscopy positive after recent antimalarial treatment: consider treatment failure or reinfection.'+amNote,'Review the earlier drug, dose, adherence and parasite density. Senior review. '+ACT):R('yes','Microscopy positive.',ACT);
+ else if(T.micro==='Negative'&&(T.rdt==='Positive'||T.qbc==='Positive'))am=R('test','Results disagree: microscopy negative, another test positive. A positive RDT can persist after treatment.'+amNote,'Repeat microscopy and get senior review.');
+ else if(T.micro==='Negative')am=R('not','Microscopy negative. Look for other causes and review.','If suspicion stays high, repeat the smear in 12–24 hours.');
+ else if(T.rdt==='Positive'&&T.qbc==='Negative')am=R('test','RDT positive but QBC negative: results disagree. RDT antigen can persist after treatment, and QBC can miss low parasite density.'+amNote,'Confirm with microscopy, ask about recent antimalarial use, and get senior review.');
+ else if(T.rdt==='Negative'&&T.qbc==='Positive')am=R('test','RDT negative but QBC positive: results disagree. Consider low density, non-falciparum species or antigen-negative parasites.','Confirm with microscopy before treating.');
+ else if(posAny&&recentAm)am=R('test','Positive test after recent antimalarial treatment: antigen can persist, so the result alone does not justify another course.'+amNote,'Confirm with microscopy or reassess clinically before another course.');
+ else if(posAny&&!s.prevAm)am=R('test','Positive test, but recent antimalarial use is not recorded. Ask before treating.','Record "Antimalarial taken" above. If none recently, give ACT per national guideline.');
+ else if(posAny)am=R('yes',(T.rdt==='Positive'?'RDT':'QBC')+' positive, no recent antimalarial.',ACT);
+ else if(T.rdt==='Negative'||T.qbc==='Negative')am=R('test','A negative test makes malaria less likely but does not exclude it. Do not treat on fever alone.','If suspicion persists, get microscopy or repeat in 12–24 hours, and look for other causes.');
+ else am=malOrdered?R('test','Malaria test ordered. Treat only if it is positive.','Wait for the result before an antimalarial, unless severe malaria is suspected.'):R('test','No malaria test ordered yet. Fever alone is not enough.','Order an RDT or microscopy.');
+ if((pregnant||pregUnsure)&&(am.state==='yes'||am.state==='urgent'))am.next=(am.next?am.next+' ':'')+(pregnant?'Use trimester-specific guidance with senior review.':'Confirm pregnancy status first: drug choice depends on trimester.')+(am.state==='urgent'?' Do not delay urgent artesunate and referral.':'');
  if(child&&(am.state==='yes'||am.state==='urgent'))am.next='Use the paediatric protocol.'+(am.state==='urgent'?' Refer urgently.':'');
 
- /* antiviral: WHO 2024 proposed default, pending clinical lead decision */
+ /* antiviral: judged on influenza severity, risk, onset and tests only */
  let av;
  const onset=(!s.onsetDays||bad.includes('onsetDays'))?null:Number(s.onsetDays);
  const risks=[];
- if(age>=65)risks.push('age 65 or over'); if(s.sex==='Female'&&s.preg==='Postpartum or breastfeeding')risks.push('postpartum');
- COMORB.forEach(c=>{if(f[c.id]==='y')risks.push(c.label.split(' (')[0].toLowerCase())});
+ if(age>=65)risks.push('age 65 or over'); if(female&&s.preg==='Postpartum')risks.push('postpartum');
+ cmRisk.forEach(x=>risks.push(x));
+  const bfNote=(s.preg==='Breastfeeding'||s.preg==='Postpartum')?`; ${AV_CFG.highRiskDrug} is not advised in breastfeeding, get senior advice`:'';
  if(vhf)av=R('open','Follow the VHF protocol first.');
  else if(!sel.flu)av=R('open','Influenza not assessed.');
+ else if(!AV_CFG.enabled)av=R('open','Antiviral advice is switched off pending local approval.');
  else if(age===null)av=R('open','Enter age.');
- else if(child||pregnant)av=R('open',child?'Use the paediatric pathway.':'Pregnancy is high risk. Use the obstetric pathway today.');
- else if(f.i_severe==='y'||emergencies.length)av=R('urgent','Severe illness.','Consider oseltamivir (WHO conditional). Admit or refer. NAAT if available. '+PROTOCOL);
- else if(!f.i_severe)av=R('open','Record whether illness is severe or progressive.');
- else if(risks.length){const who=`High risk (${risks.join(', ')}). `;
-   if(onset===null)av=R('test',who+'Record days since onset.');
-   else if(onset>2)av=R('not',who+'More than 48 hours since onset.','Review closely; reassess if progressing.');
-   else av=R('maybe',who+'Within 48 hours.','Consider baloxavir (WHO conditional)'+(immuno?'; seek specialist advice, not as sole drug in severe immunosuppression':'')+(risks.includes('postpartum')?'; not advised if breastfeeding, get senior advice':'')+'. '+PROTOCOL);}
- else if(COMORB.some(c=>!f[c.id]))av=R('open','Complete comorbidities to judge risk.');
- else av=R('not','Non-severe and no listed risk factor. Supportive care.'+(s.fluResult==='Negative'&&s.fluTest!=='NAAT'?' A negative rapid test does not exclude influenza.':''));
+ else if(child||pregnant||pregUnsure)av=R('open',child?'Use the paediatric pathway.':pregnant?'Pregnancy is high risk. Use the obstetric pathway today.':'Pregnancy status unsure: clarify first.');
 
- /* antibiotic */
+ else if(f.i_severe==='y'){av=R('urgent','Severe or progressive influenza-like illness.',`Consider ${AV_CFG.severeDrug} (WHO conditional). Clinician assessment today; admit or refer if unwell.  `+PROTOCOL);U(2,'Severe or progressive influenza-like illness');}
+ else if(f.i_severe!=='n')av=R('open','Record whether illness is severe or progressive.');
+ else if(risks.length){const who=`High risk (${risks.join(', ')}). `;
+   if(onset===null)av=R('test',who+'Record the duration of illness.');
+   else if(onset>AV_CFG.windowDays)av=R('maybe',who+`More than ${AV_CFG.windowDays*24} hours since onset: benefit is less certain.`,'Clinician review. Consider treatment if the illness is progressing or the patient is very high risk, per the local protocol. Review closely. '+PROTOCOL);
+   else av=R('maybe',who+`Within ${AV_CFG.windowDays*24} hours.`,`Consider ${AV_CFG.highRiskDrug} (WHO conditional)`+(immuno?'; seek specialist advice, not as sole drug in severe immunosuppression':'')+bfNote+'. '+PROTOCOL);}
+ else if(!cmAssessed)av=R('open','Record chronic conditions (or confirm none) to judge risk.');
+ else av=R('not','Non-severe and no listed risk factor. Supportive care.');
+
+ /* antibiotic decision: from bacterial evidence only */
  let ab;
  const top=paths.slice().sort((a,b)=>RANK[b.state]-RANK[a.state])[0];
  if(top){ab=R(top.state,paths.length>1?`${top.name}: ${top.reason}`:top.reason,top.next); if(ab.state==='not'&&paths.some(p=>p.state!=='not'))ab.state='open';}
  else if(sel.flu&&adultRules&&!emergencies.length)ab=R('not','No bacterial focus selected. No routine antibiotic for non-severe influenza.');
- else if(sel.malaria&&pos&&adultRules&&!emergencies.length)ab=R('not','A positive malaria test is not a reason for antibiotics.','Still check for a separate bacterial focus.');
+ else if(malActive&&posAny&&adultRules&&!emergencies.length)ab=R('not','Malaria alone is not an indication for antibiotics.','A positive malaria test does not exclude a separate bacterial infection. Look for a focus (chest, urine, throat, skin, ear).');
  else ab=R('open','No bacterial focus assessed.');
  if(sel.flu&&!top&&ab.state==='not'&&!FLU_HIST.some(x=>f[x.id]))ab=R('open','Take the history and look for a bacterial focus.');
- if(emergencies.length&&ab.state!=='urgent')ab=R('urgent','Danger sign: assess for sepsis and other serious causes now.',ab.state==='yes'?ab.reason:'Antibiotic choice per sepsis protocol if bacterial infection is suspected.');
+ if(emergencies.length)ab.next=(ab.next?ab.next+' ':'')+'Danger sign present: assess for sepsis. If a bacterial source is likely, treat by the approved sepsis protocol.';
+
+ /* pathways to consider: suggested by symptoms, then judged by the answers */
+ const cand=candidates(s), suggestions=[], ctx={age,sex:s.sex,fever,v,confused,immuno,cmRisk,recentAbx};
+ cand.forEach((why,k)=>{
+  const pf=(s.path&&s.path[k])||{}; let support;
+  if(k==='malaria')support=(am.state==='yes'||am.state==='urgent')?'supported':am.state==='not'?'unlikely':'possible';
+  else if(k==='flu')support=(fever&&(f.i_cough==='y'||f.i_throat==='y'))?'supported':(f.i_cough==='n'&&f.i_throat==='n'&&f.i_nasal==='n')?'unlikely':'possible';
+  else{
+   if(P[k].fields.some(i=>i.danger&&pf[i.id]==='y')&&!sel[k])safety.push({level:'urgent',title:NAME(k)+': red flag answered Yes',text:'Use this pathway so urgency and treatment are assessed.'});
+   if(!adultRules)support='unclear';
+   else{const r=P[k].decide(pf,ctx);
+    support=r.state==='yes'?'supported':(r.state==='test'||r.state==='maybe')?'possible':r.state==='not'?(P[k].fields.filter(i=>!i.danger).every(i=>pf[i.id])?'unlikely':'unclear'):'unclear';}
+  }
+  suggestions.push({id:k,name:NAME(k),why,support,selected:!!sel[k]||(k==='malaria'&&malActive),auto:k==='malaria'&&malActive&&!sel[k]});
+ });
+ const ORD={supported:0,possible:1,unclear:2,unlikely:3};
+ suggestions.sort((a,b)=>ORD[a.support]-ORD[b.support]);
 
  /* missing essentials */
  const missing=[];
  if(age===null)missing.push('Age'); if(!s.sex)missing.push('Sex');
- if(s.sex==='Female'&&age!==null&&age>=12&&age<=55&&!s.preg)missing.push('Pregnancy status');
- if(!s.durN)missing.push('Duration'); if(!s.prevAbx)missing.push('Recent antibiotics'); if(!s.prevAm)missing.push('Recent antimalarials');
+ if(female&&age!==null&&age>=12&&age<=55&&!s.preg)missing.push('Pregnancy status');
+ if(!s.durN)missing.push('Duration'); if(!s.prevAbx)missing.push('Recent antibiotics'); if(malActive&&!s.prevAm)missing.push('Recent antimalarials');
  const vmiss=['temp','hr','sbp','dbp','rr','spo2'].filter(k=>v[k]===undefined); if(vmiss.length)missing.push('Vital signs');
  if(!s.consciousness)missing.push('Consciousness');
  const dm=DANGER.filter(d=>!f[d.id]).length; if(dm)missing.push(`Danger signs (${dm})`);
  const vm=VHF.filter(d=>!f[d.id]).length; if(vm)missing.push(`VHF screen (${vm})`);
-
- if(sel.malaria){const n=MAL_SEVERE.filter(d=>!f[d.id]).length;if(n)missing.push(`Severe malaria features (${n})`);}
- paths.forEach(q=>{const n=q.unasked.filter(x=>x.danger).length;if(n)missing.push(`${q.name} danger signs (${n})`);});
-
+ if(malActive){const n=MAL_SEVERE.filter(d=>!f[d.id]).length;if(n)missing.push(`Severe malaria features (${n})`);}
+ if(sel.flu&&!cmAssessed)missing.push('Chronic conditions');
+ paths.forEach(q=>{const n=q.unasked.filter(x=>x.danger||x.sev).length;if(n)missing.push(`${q.name} danger signs (${n})`);});
  if(emergencies.length)safety.push({level:'urgent',title:'Urgent: assess now',text:emergencies.join('; ')+'.'});
 
+ /* clinical urgency and disposition */
  const watch=[];
  if(v.hr>120||v.hr<50)watch.push('pulse'); if(v.rr>=25)watch.push('breathing rate'); if(v.spo2<94)watch.push('SpO₂');
  if(v.temp<36)watch.push('low temperature'); if(v.sbp>=180||v.dbp>=110)watch.push('high blood pressure'); if(f.m_nooral==='y')watch.push('cannot keep oral medicines down');
- const malWait=malAsked&&am.state==='test';
+ const lvl=Math.max(0,...urg.map(u=>u.level));
+ const reasons=[...new Set(urg.filter(u=>u.level===lvl).map(u=>u.why))];
+ const clinicalUrgency={n:lvl,label:URG[lvl],reasons};
+ const why3=reasons.join('; ');
+ const malWait=malActive&&am.state==='test';
  const seeNow=paths.some(p=>p.state==='test'&&/today|examine/i.test(p.reason));
  const all=[am,av,ab,...paths];
  let disp;
  if(vhf)disp=R('urgent','Isolate and notify','Follow the NCDC protocol before anything else.');
- else if(emergencies.length||all.some(x=>x.state==='urgent'))disp=R('urgent','Stay: admit or refer','Start urgent treatment. Do not wait for results.');
- else if(missing.length||(!paths.length&&!sel.flu&&!sel.malaria))disp=R('open','Not decided',missing.length?'Complete the missing items.':'Choose a presentation.');
+ else if(lvl>=3)disp=R('urgent','Emergency: admit or refer','Emergency assessment now ('+why3+'). Do not wait for results.');
+ else if(lvl===2)disp=R('test','Stay: urgent assessment','Observe and decide on admission ('+why3+').');
+ else if(missing.length||(!paths.length&&!sel.flu&&!malActive))disp=R('open','Not decided',missing.length?'Complete the missing items.':cand.size?'Confirm a pathway from the suggestions.':'Tick symptoms or choose a pathway.');
  else if(child||pregnant)disp=R('test','Specific pathway','Use the '+(child?'paediatric':'obstetric')+' pathway to decide.');
+ else if(pregUnsure)disp=R('test','Clarify pregnancy first','Do a pregnancy test or clarify status before choosing treatment.');
  else if(watch.length)disp=R('test','Stay: observe and repeat vitals','Reason: '+watch.join(', ')+'.');
- else if(malWait)disp=R('test','Stay: wait for malaria result','Treatment today depends on it.');
+ else if(lvl===1)disp=R('test','Stay: prompt review',why3+' Review before the patient leaves.');
+ else if(malWait)disp=malOrdered?R('test','Stay: wait for malaria result','Treatment today depends on it.'):R('test','Order a malaria test','Treatment today depends on the result.');
  else if(seeNow)disp=R('test','Stay: review today','This problem needs examination or reassessment before leaving.');
  else if(paths.some(p=>p.state==='open'))disp=R('open','Not decided','Finish the history and examination.');
  else if(all.some(x=>x.state==='test'))disp=R('test','Go home and await a call','Confirm phone number, give return advice, set a review date.');
  else disp=R('not','Go home','No call needed unless a result is pending. Give return advice.');
+
+ /* antibiotic timing */
  const SYM={sore:'analgesia or antipyretic, warm fluids',sinus:'analgesia, saline nasal rinse',diarrhoea:'oral rehydration',cystitis:'analgesia, fluids',aom:'analgesia',conjunctivitis:'eye hygiene, lubricating drops',cellulitis:'analgesia, elevate the limb',dental:'analgesia, urgent dental care',vaginal:'analgesia'};
- const sym=[...new Set([...paths.map(p=>SYM[p.id]||'analgesia as needed'),...(sel.malaria||sel.flu?['paracetamol for fever, fluids']:[])])].join('; ');
+ const sym=[...new Set([...paths.map(p=>SYM[p.id]||'analgesia as needed'),...(sel.flu||malActive?['paracetamol for fever, fluids']:[])])].join('; ');
+ const symTxt=sym?'Symptomatic: '+sym+'.':'';
  let hold;
- if(disp.state==='urgent')hold=R('urgent','Do not delay treatment.');
- else if(disp.state==='open'||child||pregnant)hold=R('open','Not decided yet.');
- else if(ab.state==='yes')hold=R('yes','Start the antibiotic today. Do not hold it for review.');
- else if(ab.state==='maybe'||ab.state==='test')hold=R('test',(immuno||age>=65)?'Higher-risk patient: get senior advice before holding the antibiotic.':'Antibiotic can wait until review. Give symptomatic treatment now.',sym?'Symptomatic: '+sym+'.':'');
- else hold=R('not','No antibiotic. Symptomatic treatment only.',sym?'Symptomatic: '+sym+'.':'');
- return {safety,am,av,ab,disp,hold,paths,missing,bad,age,child,pregnant,fever,v,vhf,emergencies};
+ if(vhf)hold=R('open','Not applicable: follow the VHF protocol first.');
+ else if(disp.state==='open'||child||pregnant||pregUnsure)hold=R('open','Not decided yet.');
+ else if(ab.state==='yes')hold=R('yes','Start now. Do not hold the antibiotic for review.',symTxt);
+ else if(ab.state==='test'||ab.state==='maybe'){
+   if(lvl>=2)hold=R('test','Decide at the urgent assessment today. Do not leave this for a later review.',symTxt);
+   else if(immuno||age>=65)hold=R('test','Higher-risk patient: get senior advice before holding the antibiotic.',symTxt);
+   else hold=R('test',ab.state==='test'?'Start after the test or reassessment. Give symptomatic treatment now.':'Antibiotic can wait until review (delayed prescription). Give symptomatic treatment now.',symTxt);}
+ else if(ab.state==='not')hold=R('not','No antibiotic. Symptomatic treatment only.',symTxt);
+ else hold=R('open','Not applicable until an antibiotic decision is made.',symTxt);
+
+ const notes=Object.keys(SYMNOTE).filter(id=>s.sym&&s.sym[id]).map(id=>SYMNOTE[id]);
+ return {safety,am,av,ab,disp,hold,suggestions,notes,antibioticDecision:ab,antibioticTiming:hold,disposition:disp,clinicalUrgency,paths,missing,bad,age,child,pregnant,pregUnsure,fever,v,vhf,emergencies,malActive,cmAssessed,recentAm};
 }
 
 const WORDS={
@@ -366,45 +468,51 @@ function word(kind,r,x){return kind==='av'&&x&&x.vhf?'Per VHF protocol':WORDS[ki
 function buildNote(s,x){
  const f=s.f||{}, L=[], add=(h,a)=>{if(a.length)L.push('',h,...a)};
  L.push(`ACUTE INFECTION ASSESSMENT – ${s.date||''}`,`Rules ${RULES_VERSION} (${APPROVAL})`);
- add('PATIENT',[`Age ${x.age??'not recorded'}; sex ${s.sex||'not recorded'}`+(s.sex==='Female'?`; pregnancy: ${s.preg||'not recorded'}`:''),
-  `Antimalarial in last ${s.amWeeks} weeks: ${s.prevAm||'not asked'}; antibiotic in last ${s.abWeeks} weeks: ${s.prevAbx||'not asked'}`,
-  `Duration of illness: ${s.durN?s.durN+' '+s.durU:'not recorded'}`]);
- const vn={temp:'T',hr:'HR',sbp:'SBP',dbp:'DBP',rr:'RR',spo2:'SpO2',glucose:'Glucose',gcs:'GCS'};
+ add('PATIENT',[`Age ${x.age??'not recorded'}; sex ${s.sex||'not recorded'}`+(s.sex==='Female'?`; pregnancy or postpartum status: ${s.preg||'not recorded'}`:''),
+  `Duration of illness: ${s.durN?s.durN+' '+s.durU:'not recorded'}`,
+  `Antimalarial in the last ${s.amWeeks||'?'} weeks: ${s.prevAm||'not asked'}; antibiotic in the last ${s.abWeeks||'?'} weeks: ${s.prevAbx||'not asked'}`]);
+ const sy=SYMPTOMS.filter(([id])=>id==='fever'?f.fever==='y':s.sym&&s.sym[id]).map(a=>a[1]);
+ add('PRESENTING SYMPTOMS',sy.length?[sy.join('; ')]:[]);
+ add('PATHWAYS CONSIDERED',x.suggestions.map(g=>`${g.name}: ${SUPTXT[g.support]}; ${g.selected?'used':'not used'} (suggested by ${g.why.join(', ').toLowerCase()})`));
+ add('ALSO CONSIDERED (no pathway in this tool)',x.notes);
+ const vn={temp:'T',hr:'HR',sbp:'SBP',dbp:'DBP',rr:'RR',spo2:'SpO2',glucose:'Glucose'};
  add('VITALS',[Object.keys(BANDS).filter(k=>x.v[k]!==undefined).map(k=>`${vn[k]} ${bandText(s,k)}`).join(', ')||'Not recorded',`Consciousness: ${s.consciousness||'not assessed'}`]);
  const yes=[],no=[],na=[];
- const scan=(list,vals,prefix,key)=>list.forEach(i=>{const t=(prefix?prefix+': ':'')+i.label;const a=vals[i.id];if(a==='y')yes.push('+ '+t);else if(a==='n')no.push('- '+t);else if(key||i.danger)na.push('? '+t)});
- scan([F('fever','History of fever')],f,'',true);scan(COMORB,f,'',false);scan(DANGER,f,'',true);scan(VHF,f,'',true);
- if(s.sel.malaria){scan(MAL_HIST,f,'Malaria',false);scan(MAL_SEVERE,f,'Severe malaria',true);}
+ const scan=(list,vals,prefix,key)=>list.forEach(i=>{const t=(prefix?prefix+': ':'')+i.label;const a=vals[i.id];if(a==='y')yes.push('+ '+t);else if(a==='n')no.push('- '+t);else if(key||i.danger||i.sev)na.push('? '+t)});
+ scan([F('fever','History of fever')],f,'',true);scan(COMORB,f,'Chronic condition',false);scan(DANGER,f,'',true);scan(VHF,f,'',true);
+ if(s.cmNone)no.push('- No known chronic conditions (confirmed)');else if(!x.cmAssessed)na.push('? Chronic conditions not assessed');
+ if(x.pregUnsure)na.push('? Pregnancy status unsure: pregnancy test or clarification needed');
+ if(x.malActive){scan(MAL_HIST,f,'Malaria',false);scan(MAL_SEVERE,f,'Severe malaria',true);}
  if(s.sel.flu){scan(FLU_HIST,f,'Influenza',false);}
  x.paths.forEach(p=>scan(P[p.id].fields,(s.path||{})[p.id]||{},p.name,false));
  add('PRESENT',yes.length?yes:['None recorded']);add('ABSENT (asked or examined)',no.length?no:['None recorded']);add('NOT ASSESSED (key items)',na);
  const t=[];
- if(x.am.state!=='open'||s.sel.malaria)t.push(`Malaria: RDT ${s.rdt||'Not done'}; microscopy ${s.micro||'Not done'}${s.microDetail?' ('+s.microDetail+')':''}; QBC ${s.qbc||'Not done'}${s.testTime?'; at '+s.testTime:''}`);
- if(s.sel.flu)t.push(`Influenza: ${s.fluTest||'No test'}${s.fluResult?' '+s.fluResult:''}; days since onset ${s.onsetDays||'not recorded'}`);
- if(s.sel.malaria&&s.malOnset)t.push(`Fever onset: ${s.malOnset}`);
+ if(s.sel.flu)t.push(`Influenza: days since onset ${s.onsetDays||'not recorded'}`);
  if(s.sel.sore&&s.path.sore&&s.path.sore.radt)t.push(`Rapid strep: ${s.path.sore.radt}`);
+ add('LABS ORDERED',[LABS.filter(([id])=>s.labs&&s.labs[id]).map(a=>a[1]).join('; ')||'None ordered']);
  add('TESTS',t);
  const d=[];
  x.safety.forEach(a=>d.push(`${a.title.toUpperCase()}: ${a.text}`));
+ d.push(`Clinical urgency: ${x.clinicalUrgency.label}${x.clinicalUrgency.reasons.length?' ('+x.clinicalUrgency.reasons.join('; ')+')':''}`);
  [['Antimalarial','am'],['Antiviral','av'],['Antibiotic','ab']].forEach(([n,k])=>d.push(`${n}: ${word(k,x[k],x)}. ${x[k].reason}${x[k].next?' '+x[k].next:''}`));
  if(x.paths.length>1)x.paths.forEach(p=>d.push(`  • ${p.name}: ${word('ab',p)}. ${p.reason}`));
- d.push(`Antibiotic timing: ${x.hold.reason} ${x.hold.next}`);
+ d.push(`Antibiotic timing: ${x.hold.reason}${x.hold.next?' '+x.hold.next:''}`);
  d.push(`Disposition: ${x.disp.reason}. ${x.disp.next}`);
  add('DECISIONS',d);
- const c=CHECKS.filter((_,i)=>s.checks&&s.checks[i]);
- add('PRESCRIBING CHECKS',[...c.map(a=>'[x] '+a),...CHECKS.filter((_,i)=>!(s.checks&&s.checks[i])).map(a=>'[ ] '+a)]);
  add('PLAN',[`Review: ${s.reviewDate||'not set'}`,`Safety-net: ${s.safetyNet||'not recorded'}`,...(s.override?[`Clinician override and reason: ${s.override}`]:[])]);
  if(x.missing.length)add('INCOMPLETE',[x.missing.join(', ')]);
  L.push('','Clinician to verify and sign.');
  return L.join('\n');
 }
-const CHECKS=['Diagnosis and findings documented','Pregnancy, comorbidities and recent antibiotics reviewed','Cultures or tests obtained where needed, without delaying urgent care','Choice matches local formulary and susceptibility data','Safety-net advice and review plan explained'];
-if(typeof module!=='undefined')module.exports={evaluate,buildNote,P,DANGER,VHF,COMORB,MAL_HIST,MAL_SEVERE,FLU_HIST,word};
+
+const REMINDERS=['Check allergies and current medicines in the EMR.','Check pregnancy and any recent antibiotic or antimalarial.','Send cultures or tests that will not delay urgent care.','Pick the drug from the facility formulary.','Explain when to return, and set the review date.'];
+const LABS=[['mp','MP (microscopy)'],['rdt','Malaria RDT'],['cbc','CBC'],['crp','CRP (adjunct)'],['urine','Urinalysis / culture'],['other','Other lab']];
+if(typeof module!=='undefined')module.exports={malOn,evaluate,buildNote,P,DANGER,VHF,COMORB,MAL_HIST,MAL_SEVERE,FLU_HIST,word};
 
 const $=q=>document.querySelector(q);
 const fresh=()=>({f:{},sel:{},path:{},vit:{},checks:{},date:new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})});
 const iso=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
-function init(){const s=fresh();Object.assign(s,{reviewDate:iso(),amWeeks:'4',abWeeks:'4',durU:'days',auto:{}});COMORB.forEach(c=>s.f[c.id]='n');return s;}
+function init(){const s=fresh();Object.assign(s,{reviewDate:iso(),amWeeks:'4',abWeeks:'4',durU:'days',auto:{}});s.cmNone=false;s.sym={};s.labs={};return s;}
 let S=init(), noteEdited=false, dirty=false;
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -415,18 +523,19 @@ const num=(k,label,unit,vit=true)=>`<label class="num">${label}<span><input ${vi
 const txt=(k,label,ph='')=>`<label class="txt">${label}<input data-txt="${k}" autocomplete="off" placeholder="${ph}"></label>`;
 
 const MIRROR={d_convulse:'s_convulse',d_breath:'s_resp',d_shock:'s_shock',d_bleed:'s_bleed'};
-const SAME={'f.m_chills':'Chills or rigors','f.i_chills':'Chills or rigors','f.m_headache':'Headache','f.i_headache':'Headache','f.m_myalgia':'Muscle or joint pain','f.i_myalgia':'Muscle or joint pain','f.m_weak':'Weakness or fatigue','f.i_fatigue':'Weakness or fatigue','f.i_cough':'Cough','sore.nocough':'Cough','cystitis.dysuria':'Painful urination','urethritis.dysuria':'Painful urination','cystitis.flank':'Flank pain or renal angle tenderness','pyelo.flank':'Flank pain or renal angle tenderness','cystitis.vomit':'Vomiting with systemic illness','pyelo.vomit':'Vomiting with systemic illness','cellulitis.systemic':'Fever or systemic illness','abscess.systemic':'Fever or systemic illness','paronychia.systemic':'Fever or systemic illness','oe.systemic':'Fever or systemic illness','dental.systemic':'Fever or systemic illness'};
+const SAME={'f.m_chills':'Chills or rigors','f.i_chills':'Chills or rigors','f.m_headache':'Headache','f.i_headache':'Headache','f.m_myalgia':'Muscle or joint pain','f.i_myalgia':'Muscle or joint pain','f.m_weak':'Weakness or fatigue','f.i_fatigue':'Weakness or fatigue','f.i_cough':'Cough','sore.nocough':'Cough','cystitis.dysuria':'Painful urination','urethritis.dysuria':'Painful urination','cystitis.flank':'Flank pain or renal angle tenderness','pyelo.flank':'Flank pain or renal angle tenderness','f.m_vomit':'Vomiting','cystitis.vomit':'Vomiting','pyelo.vomit':'Vomiting','f.m_nooral':'Cannot keep oral fluids or medicines down','cystitis.noretain':'Cannot keep oral fluids or medicines down','pyelo.noretain':'Cannot keep oral fluids or medicines down','cystitis.toxic':'Systemic toxicity or suspected sepsis','pyelo.toxic':'Systemic toxicity or suspected sepsis','cellulitis.systemic':'Fever or systemic illness','abscess.systemic':'Fever or systemic illness','paronychia.systemic':'Fever or systemic illness','oe.systemic':'Fever or systemic illness','dental.systemic':'Fever or systemic illness'};
 function merged(){const m=new Map();const add=(sc,i)=>{if(i.id==='m_prevam'||Object.values(MIRROR).includes(i.id))return;const key=sc+'.'+i.id,l=SAME[key]||(i.id==='viral'?'Runny nose, hoarseness, red eyes or mouth ulcers':i.label);const r=m.get(l)||{label:l,danger:0,t:[]};r.danger=r.danger||i.danger;r.t.push([sc,i.id,i.id==='nocough']);m.set(l,r)};
- if(S.sel.malaria)[...MAL_HIST,...MAL_SEVERE.map(i=>({...i,danger:1}))].forEach(i=>add('f',i));
- if(S.sel.flu)FLU_HIST.forEach(i=>add('f',i));
- Object.keys(P).filter(k=>S.sel[k]).forEach(k=>P[k].fields.forEach(i=>add(k,i)));
+ if(malOn(S))[...MAL_HIST,...MAL_SEVERE.map(i=>({...i,danger:1}))].forEach(i=>add('f',i));
+ const CS=candidates(S);
+ if(S.sel.flu||CS.has('flu'))FLU_HIST.forEach(i=>add('f',i));
+ Object.keys(P).filter(k=>S.sel[k]||CS.has(k)).forEach(k=>P[k].fields.forEach(i=>add(k,i)));
  return [...m.values()].sort((a,b)=>(b.danger?1:0)-(a.danger?1:0));}
-let ROWS=[];
+let ROWS=[],lastMal=false,lastCand='',lastSugg='';
 const obj=sc=>sc==='f'?S.f:(S.path[sc]=S.path[sc]||{});
 const flip=v=>v==='y'?'n':'y';
 function answer(r,v){r.t.forEach(([sc,id,inv])=>{const o=obj(sc);if(v)o[id]=inv?flip(v):v;else delete o[id]})}
 const current=r=>{for(const [sc,id,inv] of r.t){const a=obj(sc)[id];if(a)return inv?flip(a):a}};
-function drawRows(){ROWS=merged();ROWS.forEach(r=>{const v=current(r);if(v)answer(r,v)});
+function drawRows(){lastMal=malOn(S);lastCand=candSig();ROWS=merged();ROWS.forEach(r=>{const v=current(r);if(v)answer(r,v)});
  $('#merged').innerHTML=ROWS.length?ROWS.map((r,n)=>`<div class="row${r.danger?' danger':''}"><span class="q">${esc(r.label)}${r.danger?' <em>Danger sign</em>':''}</span><span class="yn"><button type="button" data-row="${n}" data-v="y">Yes</button><button type="button" data-row="${n}" data-v="n">No</button></span></div>`).join(''):'<p class="hint">Choose a presentation above.</p>';}
 const neg=k=>`<label class="chk"><input type="checkbox" data-neg="${k}"> Treat unanswered questions as No</label>`;
 function sectionRows(k){if(k==='history')return ROWS;return (k==='danger'?DANGER:VHF).map(i=>({t:[['f',i.id],...(MIRROR[i.id]?[['f',MIRROR[i.id]]]:[])]}));}
@@ -442,10 +551,10 @@ function build(){
 <section id="s1"><h2>Patient</h2>
  <p class="hint">Do not type names or hospital numbers.</p>
  <div class="grid">${num('age','Age','years',false)}${seg('sex','Sex',['Female','Male'])}</div>
- <div id="pregbox" hidden>${seg('preg','Pregnant',['No','Yes','Unsure','Postpartum or breastfeeding'])}</div>
+ <div id="pregbox" hidden>${seg('preg','Pregnant',['No','Yes','Unsure','Postpartum','Breastfeeding'])}</div>
  <div class="grid">${num('durN','Duration of illness','',false)}<label class="txt">Unit<select data-txt="durU"><option>hours</option><option selected>days</option><option>weeks</option><option>months</option></select></label></div>
  ${weeks('amWeeks','prevAm','Antimalarial')}${weeks('abWeeks','prevAbx','Antibiotic')}
- <h3>Chronic disease (select any that apply)</h3><div class="chips">${COMORB.map(c=>`<button type="button" class="chip" data-cm="${c.id}">${c.label}</button>`).join('')}</div></section>
+ <h3>Chronic disease (select any that apply)</h3><div class="chips">${COMORB.map(c=>`<button type="button" class="chip" data-cm="${c.id}">${c.label}</button>`).join('')}<button type="button" class="chip" data-cmnone="1">No known chronic conditions</button></div></section>
 <section id="s2"><h2>Vital signs</h2>
  ${Object.keys(BANDS).map(band).join('')}
  <p id="badv" class="warn" hidden></p>
@@ -454,15 +563,16 @@ function build(){
 <section id="s3"><h2>Danger signs and VHF screen</h2>
  <h3>Emergency signs</h3>${group('f',DANGER)}${neg('danger')}
  <h3>Lassa and other viral haemorrhagic fevers</h3>${group('f',VHF)}${neg('vhf')}</section>
-<section id="s4"><h2>Presentations</h2><p class="hint">Choose every problem that applies. Each one gets its own questions.</p>
- ${GROUPS.map(([g,ks])=>`<h3>${g}</h3><div class="chips">${ks.map(k=>`<button type="button" class="chip" data-sel="${k}" aria-pressed="false">${NAME(k)}</button>`).join('')}</div>`).join('')}</section>
+<section id="s4"><h2>Presenting symptoms</h2><p class="hint">Tick what the patient reports. The tool suggests pathways to consider from your ticks and answers. You confirm which to use.</p>
+ <div class="chips">${SYMPTOMS.map(([id,l])=>`<button type="button" class="chip" data-sym="${id}" aria-pressed="false">${l}</button>`).join('')}</div>
+ <h3>Pathways to consider</h3><div id="sugg" aria-live="polite"></div>
+ <details><summary>Choose a pathway manually</summary><p class="hint">Use this for a presentation not listed above, or to add one the tool did not suggest.</p>
+ ${GROUPS.map(([g,ks])=>`<h3>${g}</h3><div class="chips">${ks.map(k=>`<button type="button" class="chip" data-sel="${k}" aria-pressed="false">${NAME(k)}</button>`).join('')}</div>`).join('')}</details></section>
 <section><h2>History and examination</h2><div class="list" id="merged"></div>${neg('history')}</section>
-<div id="path-malaria" class="path" hidden><h2>Malaria tests</h2>${seg('rdt','RDT',TESTOPTS)}${seg('micro','Microscopy',TESTOPTS)}${seg('qbc','QBC (optional)',TESTOPTS)}
- <div class="grid">${txt('microDetail','Species and density')}${txt('testTime','Date and time of tests')}</div></div>
-<div id="path-flu" class="path" hidden><h2>Influenza test</h2>${seg('fluTest','Test (optional)',['No test','NAAT','Rapid antigen'])}${seg('fluResult','Result',['Positive','Negative'])}</div>
+<section id="labs"><h2>Labs ordered</h2><p class="hint">Tick the tests you are ordering now. Results are not entered here.</p><div class="chips">${LABS.map(([id,l])=>`<button type="button" class="chip" data-lab="${id}" aria-pressed="false">${l}</button>`).join('')}</div></section>
 ${Object.keys(P).filter(k=>P[k].test).map(k=>`<div id="path-${k}" class="path" hidden><h2>${P[k].name} test</h2>${seg(P[k].test.id,P[k].test.label,P[k].test.opts,k)}</div>`).join('')}
-<section id="s5"><h2>Before you prescribe</h2>
- ${CHECKS.map((c,i)=>`<label class="chk"><input type="checkbox" data-chk="${i}"> ${c}</label>`).join('')}
+<section id="s5"><h2>Reminders before you prescribe</h2>
+ <ul class="remind">${REMINDERS.map(c=>`<li>${c}</li>`).join('')}</ul>
  <div class="grid"><label class="txt">Review date<input type="date" data-txt="reviewDate"></label>${txt('safetyNet','Safety-net advice given')}</div>
  ${txt('override','If you decide differently, what and why')}</section>
 <section id="s6"><h2>Clinical note for the EMR</h2>
@@ -476,45 +586,61 @@ ${Object.keys(P).filter(k=>P[k].test).map(k=>`<div id="path-${k}" class="path" h
 const ICON={urgent:'!',yes:'✓',test:'?',maybe:'~',not:'–',open:'○'};
 function card(title,kind,r,x){return `<div class="v ${r.state}"><span class="ic" aria-hidden="true">${ICON[r.state]}</span><div><h3>${title}</h3><strong>${word(kind,r,x)}</strong><p>${esc(r.reason)}</p>${r.next?`<p class="next">${esc(r.next)}</p>`:''}</div></div>`;}
 
+function renderSugg(x){const el=$('#sugg');if(!el)return;
+ const sig=JSON.stringify([x.suggestions.map(g=>[g.id,g.support,g.why,g.auto]),x.notes]);if(sig===lastSugg)return;lastSugg=sig;
+ el.innerHTML=x.suggestions.length?x.suggestions.map(g=>`<div class="sg ${g.support}"><div><span class="tag">${SUPTXT[g.support]}</span><p class="hint">Because: ${esc(g.why.join(', ').toLowerCase())}${g.auto?'. Assessed automatically with fever.':''}</p></div><button type="button" class="chip" data-sel="${g.id}" aria-pressed="false">${esc(g.name)}</button></div>`).join('')+'<button type="button" class="chip" data-acceptall="1">Use all except unlikely</button>'+(x.notes.length?'<h3>Also consider</h3><ul>'+x.notes.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>':'')+'<p class="hint">Other diagnoses are always possible. If none fit, choose a pathway manually below.</p>':'<p class="hint">Tick symptoms above to see pathways to consider.</p>';}
+function toggleSym(id){
+ if(id==='fever'){if(S.f.fever==='y')delete S.f.fever;else S.f.fever='y';return;}
+ const on=!S.sym[id];if(on)S.sym[id]=true;else delete S.sym[id];
+ (PREFILL[id]||[]).forEach(([sc,k])=>{const o=sc==='f'?S.f:(S.path[sc]=S.path[sc]||{});if(on)o[k]='y';else{const r=ROWS.find(r=>r.t.some(([a,b])=>a===sc&&b===k));if(r&&current(r)==='y')answer(r,null);else if(o[k]==='y')delete o[k];}});}
 function update(){
  const x=evaluate(S);
  $('#pregbox').hidden=!(S.sex==='Female');
- document.querySelectorAll('.path').forEach(p=>p.hidden=!S.sel[p.id.slice(5)]);
+ document.querySelectorAll('.path').forEach(p=>p.hidden=!(S.sel[p.id.slice(5)]||(p.id==='path-malaria'&&x.malActive)));
  document.querySelectorAll('[data-k]').forEach(b=>{const o=b.dataset.s==='f'?S.f:(S.path[b.dataset.s]||{});b.setAttribute('aria-pressed',o[b.dataset.k]===b.dataset.v)});
  document.querySelectorAll('[data-set]').forEach(b=>{const o=b.dataset.scope?(S.path[b.dataset.scope]||{}):S;b.setAttribute('aria-pressed',o[b.dataset.set]===b.dataset.v)});
  document.querySelectorAll('[data-row]').forEach(b=>b.setAttribute('aria-pressed',current(ROWS[b.dataset.row])===b.dataset.v));
  document.querySelectorAll('[data-band]').forEach(b=>b.setAttribute('aria-pressed',S.vit[b.dataset.band]===+b.dataset.v));
  document.querySelectorAll('[data-cm]').forEach(b=>b.setAttribute('aria-pressed',S.f[b.dataset.cm]==='y'));
+ document.querySelectorAll('[data-cmnone]').forEach(b=>b.setAttribute('aria-pressed',!!S.cmNone));
+ renderSugg(x);
+ document.querySelectorAll('[data-lab]').forEach(b=>b.setAttribute('aria-pressed',!!S.labs[b.dataset.lab]));
+ document.querySelectorAll('[data-sym]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sym==='fever'?S.f.fever==='y':!!S.sym[b.dataset.sym]));
  document.querySelectorAll('[data-sel]').forEach(b=>b.setAttribute('aria-pressed',!!S.sel[b.dataset.sel]));
  document.querySelectorAll('[data-vit],[data-txt]').forEach(i=>i.setAttribute('aria-invalid',x.bad.includes(i.dataset.vit||i.dataset.txt)));
  const bad=$('#badv');bad.hidden=!x.bad.some(k=>k!=='age'&&k!=='onsetDays');bad.textContent='Check the highlighted values. They look impossible and are being ignored.';
  $('#alerts').innerHTML=x.safety.map(a=>`<div class="alert ${a.level}"><strong>${a.title}</strong><p>${esc(a.text)}</p></div>`).join('')
-  +(x.child||x.pregnant?`<div class="alert info"><strong>${x.child?'Child':'Pregnancy'}: adult rules are off</strong><p>${x.child?'Adult pulse, pressure and breathing limits are not applied. Judge vital signs for age.':'Danger signs and malaria testing still apply.'}</p></div>`:'');
- $('#verdicts').innerHTML=`<div class="disp ${x.disp.state}"><h3>Disposition</h3><strong>${x.disp.reason}</strong><p>${x.disp.next}</p></div><div class="v ${x.hold.state}"><span class="ic">${ICON[x.hold.state]}</span><div><h3>Antibiotic now or at review</h3><strong>${esc(x.hold.reason)}</strong><p>${esc(x.hold.next)}</p></div></div>`+card('Antimalarial','am',x.am,x)+card('Antiviral','av',x.av,x)+card('Antibiotic','ab',x.ab,x)
+  +(x.child||x.pregnant?`<div class="alert info"><strong>${x.child?'Child':'Pregnancy'}: adult rules are off</strong><p>${x.child?'Adult pulse, pressure and breathing limits are not applied. Judge vital signs for age.':'Danger signs and malaria testing still apply.'}</p></div>`:'')
+  +(x.pregUnsure?`<div class="alert info"><strong>Pregnancy status unsure</strong><p>Do a pregnancy test or clarify before applying adult treatment advice. Danger signs and malaria testing still apply.</p></div>`:'');
+ $('#verdicts').innerHTML=`<div class="disp ${x.disp.state}"><h3>Disposition</h3><strong>${x.disp.reason}</strong><p>${esc(x.disp.next)}</p><p class="next">Clinical urgency: ${esc(x.clinicalUrgency.label)}</p></div><div class="v ${x.hold.state}"><span class="ic">${ICON[x.hold.state]}</span><div><h3>Antibiotic now or at review</h3><strong>${esc(x.hold.reason)}</strong><p>${esc(x.hold.next)}</p></div></div>`+card('Antimalarial','am',x.am,x)+card('Antiviral','av',x.av,x)+card('Antibiotic','ab',x.ab,x)
   +(x.paths.length>1?`<ul class="per">${x.paths.map(p=>`<li class="${p.state}"><b>${p.name}:</b> ${word('ab',p)}. ${esc(p.reason)}</li>`).join('')}</ul>`:'')
   +(x.missing.length?`<p class="missing"><b>Still to record:</b> ${x.missing.join(', ')}</p>`:'');
  $('#dock').innerHTML=(x.safety.length?`<span class="urgent wide">${x.safety[0].title}</span>`:'')+[['Malaria','am'],['Antiviral','av'],['Antibiotic','ab']].map(([n,k])=>`<span class="${x[k].state}"><b>${n}</b>${ICON[x[k].state]} ${word(k,x[k],x)}</span>`).join('');
 }
 function changed(){
  if(S.durN){const d=+S.durN*({hours:1/24,days:1,weeks:7,months:30}[S.durU]);S.onsetDays=String(d)}else S.onsetDays='';
+ if(malOn(S)!==lastMal||candSig()!==lastCand){const c=document.querySelector('[data-neg=history]');if(c){c.checked=false;delete S.auto.history}drawRows();}
  dirty=true;
  if(!$('#notebox').hidden){$('#notebox').hidden=true;$('#copymsg').textContent='';$('#notemsg').textContent=noteEdited?'Answers changed, so the note was removed. Creating a new one replaces your edits.':'Answers changed, so the old note was removed. Create it again.';}
  update();
 }
 function setIn(scope,k,v){const o=scope==='f'?S.f:scope?(S.path[scope]=S.path[scope]||{}):S;if(o[k]===v)delete o[k];else o[k]=v;}
 
-function sure(b,msg){if(b.dataset.armed){clearTimeout(+b.dataset.armed);delete b.dataset.armed;b.textContent=b.dataset.label;return true}b.dataset.label=b.textContent;b.textContent=msg;b.dataset.armed=setTimeout(()=>{delete b.dataset.armed;b.textContent=b.dataset.label},4000);return false}
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.k){setIn(d.s,d.k,d.v);if(MIRROR[d.k]){if(S.f[d.k])S.f[MIRROR[d.k]]=S.f[d.k];else delete S.f[MIRROR[d.k]]}changed();}
  else if(d.row){const r=ROWS[d.row];answer(r,current(r)===d.v?null:d.v);changed();}
  else if(d.band){const v=+d.v;if(S.vit[d.band]===v)delete S.vit[d.band];else S.vit[d.band]=v;changed();}
- else if(d.cm){S.f[d.cm]=S.f[d.cm]==='y'?'n':'y';changed();}
+ else if(d.cm){if(S.f[d.cm]==='y')delete S.f[d.cm];else{S.f[d.cm]='y';S.cmNone=false}changed();}
+ else if(d.cmnone){S.cmNone=!S.cmNone;if(S.cmNone)COMORB.forEach(c=>delete S.f[c.id]);changed();}
  else if(d.set){setIn(d.scope,d.set,d.v);if(d.set==='sex'&&S.sex!=='Female')delete S.preg;changed();}
+ else if(d.lab){if(S.labs[d.lab])delete S.labs[d.lab];else S.labs[d.lab]=true;changed();}
+ else if(d.sym){toggleSym(d.sym);const c=document.querySelector('[data-neg=history]');if(c){c.checked=false;delete S.auto.history}drawRows();changed();}
+ else if(d.acceptall){evaluate(S).suggestions.filter(g=>g.support!=='unlikely').forEach(g=>{S.sel[g.id]=true});const c=document.querySelector('[data-neg=history]');if(c){c.checked=false;delete S.auto.history}drawRows();changed();}
  else if(d.sel){S.sel[d.sel]=!S.sel[d.sel];if(!S.sel[d.sel])delete S.sel[d.sel];const c=document.querySelector('[data-neg=history]');c.checked=false;delete S.auto.history;drawRows();DANGER.forEach(i=>{if(MIRROR[i.id]&&S.f[i.id])S.f[MIRROR[i.id]]=S.f[i.id]});changed();}
- else if(b.id==='make'){if(noteEdited&&!sure(b,'Tap again to replace your edits'))return;$('#note').value=buildNote(S,evaluate(S));noteEdited=false;$('#notebox').hidden=false;$('#copymsg').textContent='';$('#notemsg').textContent='Review and edit before adding it to the record.';}
+ else if(b.id==='make'){if(noteEdited&&!confirm('Replace your edited note with a new one?'))return;$('#note').value=buildNote(S,evaluate(S));noteEdited=false;$('#notebox').hidden=false;$('#copymsg').textContent='';$('#notemsg').textContent='Review and edit before adding it to the record.';}
  else if(b.id==='copy')copy();
- else if(b.id==='new'){if(dirty&&!sure(b,'Tap again to clear'))return;S=init();noteEdited=false;dirty=false;build();update();scrollTo(0,0);}
+ else if(b.id==='new'){if(dirty&&!confirm('Clear everything and start a new patient?'))return;S=init();noteEdited=false;dirty=false;build();update();scrollTo(0,0);}
  else if(b.id==='dock'){$('#panel').scrollIntoView();}
 });
 document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
@@ -522,14 +648,23 @@ document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
  if(d.vit){S.vit[d.vit]=t.value.trim();changed();}
  else if(d.txt){S[d.txt]=t.value;changed();}
 });
-document.addEventListener('change',e=>{const d=e.target.dataset;if(d.neg){const k=d.neg;if(e.target.checked){S.auto[k]=sectionRows(k).filter(r=>!current(r));S.auto[k].forEach(r=>answer(r,'n'))}else{(S.auto[k]||[]).forEach(r=>{if(current(r)==='n')answer(r,null)});delete S.auto[k]}changed();}
- else if(d.chk!==undefined){S.checks[d.chk]=e.target.checked;changed();}});
+document.addEventListener('change',e=>{const d=e.target.dataset;if(d.neg){const k=d.neg;if(e.target.checked){S.auto[k]=sectionRows(k).filter(r=>!current(r));S.auto[k].forEach(r=>answer(r,'n'))}else{(S.auto[k]||[]).forEach(r=>{if(current(r)==='n')answer(r,null)});delete S.auto[k]}changed();}});
 async function copy(){const n=$('#note');try{if(!navigator.clipboard||!isSecureContext)throw 0;await navigator.clipboard.writeText(n.value);$('#copymsg').textContent='Copied. Paste it into the EMR.';}
  catch(e){n.focus();n.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}$('#copymsg').textContent=ok?'Copied. Paste it into the EMR.':'Note selected. Press Ctrl+C to copy.';}}
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
-function setTheme(t){const sel=document.querySelector('#theme');sel.value=t;if(!sel.value)t=sel.value='blue';const r=document.documentElement;r.dataset.theme=t;r.classList.toggle('fun',sel.selectedOptions[0].parentNode.label==='Playful');try{localStorage.setItem('theme',t)}catch(_){}}
-document.querySelector('#theme').addEventListener('change',e=>setTheme(e.target.value));
-let saved='blue';try{saved=localStorage.getItem('theme')||saved}catch(_){}
-setTheme(saved);
+const THEMES=[['Regular',[['teal','Teal'],['indigo','Indigo'],['plum','Plum'],['graphite','Graphite']]],['Playful',[['sunrise','Sunrise'],['bubblegum','Bubblegum'],['lagoon','Lagoon'],['aurora','Aurora']]]];
+const PLAYFUL=['sunrise','bubblegum','lagoon','aurora'];
+function setTheme(t,save){if(!THEMES.some(g=>g[1].some(x=>x[0]===t)))t='teal';
+ const r=document.documentElement;r.dataset.theme=t;r.dataset.mode=PLAYFUL.includes(t)?'playful':'regular';$('#theme').value=t;
+ if(save){try{localStorage.setItem('abx-theme',t)}catch(e){}}}
+$('#theme').innerHTML=THEMES.map(([g,l])=>`<optgroup label="${g}">${l.map(([id,n])=>`<option value="${id}">${n}</option>`).join('')}</optgroup>`).join('');
+$('#theme').addEventListener('change',e=>setTheme(e.target.value,true));
+(function(){let t='teal';try{t=localStorage.getItem('abx-theme')||'teal'}catch(e){}setTheme(t,false)})();
+function burst(el){if(document.documentElement.dataset.mode!=='playful'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const r=el.getBoundingClientRect(),E=['🎉','✨','⭐','💫','🎈'];
+ for(let i=0;i<16;i++){const p=document.createElement('span');p.className='conf';p.setAttribute('aria-hidden','true');p.textContent=E[i%E.length];
+  p.style.left=(r.left+r.width/2)+'px';p.style.top=(r.top+r.height/2)+'px';p.style.setProperty('--dx',(Math.random()*300-150)+'px');p.style.setProperty('--dy',-(Math.random()*170+50)+'px');
+  document.body.appendChild(p);setTimeout(()=>p.remove(),1200);}}
+document.addEventListener('click',e=>{const b=e.target.closest('#copy');if(b)burst(b)});
 build();update();
 </script></body></html>
