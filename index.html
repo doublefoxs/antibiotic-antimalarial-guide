@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src https://cdnjs.cloudflare.com 'unsafe-inline'">
 <title>Acute Infection and Antibiotic Decision Guide V4</title>
 <style>
 :root{--ink:#132a33;--muted:#52666d;--line:#cfdadb;--paper:#fff;--bg:#eef2f1;--pet:#0b5563;--red:#a8231b;--redbg:#fdecea;--amb:#7a4f00;--ambbg:#fdf3dc;--grn:#17603c;--grnbg:#e6f4ec;--blu:#1d4f91;--blubg:#e8f0fb;--hdr:var(--pet);--hdrtxt:#fff;--emoji:'';--b1:#0000;--b2:#0000;--b3:#0000;--pop:#d6e6e8}
@@ -106,6 +106,38 @@ header select option,header select optgroup{color:#132a33;background:#fff}
 @media(prefers-reduced-motion:reduce){[data-mode=playful] *,[data-mode=playful] *::before,[data-mode=playful] header{animation:none!important;transition:none!important}.conf{display:none}}
 @media(max-width:560px){header{flex-wrap:wrap}header select{margin-left:0}}
 @media print{[data-mode=playful] body::before{display:none}}
+/* retro arcade: decoration only, decision colours untouched */
+[data-theme=retro]{--pet:#3d348b;--hdr:#3d348b;--bg:#f6efdc;--line:#3d348b;--pop:#ffb3c1;--b1:#0000;--b2:#0000;--b3:#0000;--emoji:"👾"}
+[data-theme=retro] body{background-image:linear-gradient(#3d348b14 1px,#0000 1px),linear-gradient(90deg,#3d348b14 1px,#0000 1px);background-size:28px 28px}
+[data-theme=retro] header{animation:none;border-bottom:10px solid;border-image:repeating-linear-gradient(90deg,#ef476f 0 20px,#f6efdc 20px 40px) 10;box-shadow:none}
+[data-theme=retro] h1,[data-theme=retro] h2{font-family:"Arial Black",Impact,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+[data-theme=retro] h2{color:#3d348b;text-shadow:2px 2px 0 #ffb3c1}
+[data-theme=retro] h2::after{content:" ✦";color:#d6245c;display:inline-block;animation:blink 1.2s steps(2) infinite}
+[data-theme=retro] section,[data-theme=retro] .path{background:#fffdf6;border:3px solid #3d348b;border-radius:6px;box-shadow:7px 7px 0 #3d348b}
+[data-theme=retro] section,[data-theme=retro] .path{margin-bottom:22px}
+[data-theme=retro] .chip,[data-theme=retro] .seg button,[data-theme=retro] .yn button,[data-theme=retro] .primary,[data-theme=retro] #new{border:2px solid #3d348b;border-radius:4px;box-shadow:3px 3px 0 #3d348b}
+[data-theme=retro] .primary{background:#c81d55;animation:none}
+[data-theme=retro] button:active{transform:translate(3px,3px);box-shadow:none}
+header{padding-top:24px!important}
+[data-theme=retro] h1 small{text-transform:none;letter-spacing:0;font-family:system-ui,sans-serif}
+[data-theme=retro] .v,[data-theme=retro] .disp{border:3px solid #3d348b;border-left:12px solid var(--c);border-radius:4px;box-shadow:5px 5px 0 #3d348b;margin-bottom:14px}
+[data-theme=retro] .v.open{border-style:dashed;border-left-style:solid}
+[data-theme=retro] .v h3,[data-theme=retro] .disp h3{font:700 .8rem ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.08em;color:#3d348b}
+[data-theme=retro] .v strong,[data-theme=retro] .disp strong{font-family:"Arial Black",system-ui,sans-serif}
+[data-theme=retro] .v .ic{border-radius:4px;box-shadow:2px 2px 0 #3d348b}
+[data-theme=retro] .alert{border-radius:4px;box-shadow:5px 5px 0 #3d348b;margin-bottom:14px}
+[data-theme=retro] .alert.urgent{border:3px solid #3d348b}
+[data-theme=retro] aside{padding:0 8px 8px 0}
+@keyframes blink{50%{opacity:.2}}
+@media(prefers-reduced-motion:reduce){[data-theme=retro] h2::after{animation:none}}
+#sick{position:fixed;left:12px;bottom:12px;z-index:8;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;padding:0;animation:float 3s ease-in-out infinite}
+#sick span{font-size:56px;line-height:1;background:#fff;border:5px solid var(--f);border-radius:50%;width:86px;height:86px;display:grid;place-items:center;box-shadow:0 5px 14px #0004}
+#sick small{background:var(--f);color:#fff;font-weight:700;font-size:.75rem;line-height:1.2;padding:4px 8px;border-radius:10px;max-width:130px}
+@keyframes float{50%{transform:translateY(-8px)}}
+@media(min-width:941px){.wrap{padding-left:128px;max-width:1348px}#sick{width:104px;left:10px}#sick small{max-width:104px}}
+@media(max-width:940px){#sick{bottom:130px;left:auto;right:8px}#sick span{width:58px;height:58px;font-size:36px;border-width:4px}}
+@media(prefers-reduced-motion:reduce){#sick{animation:none}}
+@media print{#sick{display:none}}
 </style></head><body>
 <header><h1>Acute infection and antibiotic guide<small>V4.6 draft, not yet clinically approved. Supports, never replaces, clinical judgement.</small></h1>
 <nav aria-label="Sections"><a href="#s1">Patient</a><a href="#s2">Vitals</a><a href="#s3">Danger</a><a href="#s4">Symptoms</a><a href="#s6">Note</a></nav>
@@ -433,6 +465,8 @@ function evaluate(s){
  else if(pregUnsure)disp=R('test','Clarify pregnancy first','Do a pregnancy test or clarify status before choosing treatment.');
  else if(watch.length)disp=R('test','Stay: observe and repeat vitals','Reason: '+watch.join(', ')+'.');
  else if(lvl===1)disp=R('test','Stay: prompt review',why3+' Review before the patient leaves.');
+ else if(f.cm_sickle==='y'&&!(malWait&&!malOrdered)&&!seeNow&&!paths.some(p=>p.state==='open')&&all.some(x=>x.state==='test'))disp=R('test','Stay: wait for results (sickle cell disease)','Sickle cell disease is high risk. Keep the patient until results are reviewed. Check the antiviral advice and reassess before discharge.');
+ else if(malWait&&malOrdered&&!seeNow&&!paths.some(p=>p.state==='open'))disp=R('test','Stable: drop sample, phone review','Need not wait in clinic. Confirm a working phone number. Give symptomatic relief and supportive care until the test result is reviewed. A specific prescription may follow after review. Tell the patient to return at once if worse or any danger sign appears.');
  else if(malWait)disp=malOrdered?R('test','Stay: wait for malaria result','Treatment today depends on it.'):R('test','Order a malaria test','Treatment today depends on the result.');
  else if(seeNow)disp=R('test','Stay: review today','This problem needs examination or reassessment before leaving.');
  else if(paths.some(p=>p.state==='open'))disp=R('open','Not decided','Finish the history and examination.');
@@ -467,25 +501,30 @@ function word(kind,r,x){return kind==='av'&&x&&x.vhf?'Per VHF protocol':WORDS[ki
 
 function buildNote(s,x){
  const f=s.f||{}, L=[], add=(h,a)=>{if(a.length)L.push('',h,...a)};
- L.push(`ACUTE INFECTION ASSESSMENT – ${s.date||''}`,`Rules ${RULES_VERSION} (${APPROVAL})`);
+ L.push(`ACUTE INFECTION ASSESSMENT – ${s.date||''}`);
  add('PATIENT',[`Age ${x.age??'not recorded'}; sex ${s.sex||'not recorded'}`+(s.sex==='Female'?`; pregnancy or postpartum status: ${s.preg||'not recorded'}`:''),
   `Duration of illness: ${s.durN?s.durN+' '+s.durU:'not recorded'}`,
   `Antimalarial in the last ${s.amWeeks||'?'} weeks: ${s.prevAm||'not asked'}; antibiotic in the last ${s.abWeeks||'?'} weeks: ${s.prevAbx||'not asked'}`]);
- const sy=SYMPTOMS.filter(([id])=>id==='fever'?f.fever==='y':s.sym&&s.sym[id]).map(a=>a[1]);
- add('PRESENTING SYMPTOMS',sy.length?[sy.join('; ')]:[]);
- add('PATHWAYS CONSIDERED',x.suggestions.map(g=>`${g.name}: ${SUPTXT[g.support]}; ${g.selected?'used':'not used'} (suggested by ${g.why.join(', ').toLowerCase()})`));
- add('ALSO CONSIDERED (no pathway in this tool)',x.notes);
  const vn={temp:'T',hr:'HR',sbp:'SBP',dbp:'DBP',rr:'RR',spo2:'SpO2',glucose:'Glucose'};
  add('VITALS',[Object.keys(BANDS).filter(k=>x.v[k]!==undefined).map(k=>`${vn[k]} ${bandText(s,k)}`).join(', ')||'Not recorded',`Consciousness: ${s.consciousness||'not assessed'}`]);
- const yes=[],no=[],na=[];
- const scan=(list,vals,prefix,key)=>list.forEach(i=>{const t=(prefix?prefix+': ':'')+i.label;const a=vals[i.id];if(a==='y')yes.push('+ '+t);else if(a==='n')no.push('- '+t);else if(key||i.danger||i.sev)na.push('? '+t)});
+ const sy=SYMPTOMS.filter(([id])=>id==='fever'?f.fever==='y':s.sym&&s.sym[id]).map(a=>a[1]);
+ add('PRESENTING SYMPTOMS',sy.length?[sy.join('; ')]:[]);
+ const yes=[],no={},na=[];
+ const scan=(list,vals,prefix,key)=>list.forEach(i=>{const t=(prefix?prefix+': ':'')+i.label;const a=vals[i.id];if(a==='y'){const y='+ '+(/^(Severe malaria|Chronic condition)$/.test(prefix)?t:i.label);if(!yes.includes(y))yes.push(y);}else if(a==='n')(no[prefix]=no[prefix]||[]).push('- '+i.label);else if(key||i.danger||i.sev)na.push('? '+t)});
  scan([F('fever','History of fever')],f,'',true);scan(COMORB,f,'Chronic condition',false);scan(DANGER,f,'',true);scan(VHF,f,'',true);
- if(s.cmNone)no.push('- No known chronic conditions (confirmed)');else if(!x.cmAssessed)na.push('? Chronic conditions not assessed');
+ if(!s.cmNone&&!x.cmAssessed)na.push('? Chronic conditions not assessed');
  if(x.pregUnsure)na.push('? Pregnancy status unsure: pregnancy test or clarification needed');
  if(x.malActive){scan(MAL_HIST,f,'Malaria',false);scan(MAL_SEVERE,f,'Severe malaria',true);}
  if(s.sel.flu){scan(FLU_HIST,f,'Influenza',false);}
  x.paths.forEach(p=>scan(P[p.id].fields,(s.path||{})[p.id]||{},p.name,false));
- add('PRESENT',yes.length?yes:['None recorded']);add('ABSENT (asked or examined)',no.length?no:['None recorded']);add('NOT ASSESSED (key items)',na);
+ add('PRESENT',yes.length?yes:['None recorded']);const general=[...(no['']||[]),...(no['Chronic condition']||[])];
+ add('ABSENT (asked or examined)',general.length?general:Object.keys(no).length?[]:['None recorded']);
+ Object.keys(no).filter(k=>k&&k!=='Chronic condition').forEach(k=>{
+  const clear=k==='Severe malaria'&&MAL_SEVERE.every(i=>f[i.id]==='n');
+  add(clear?'SEVERE MALARIA: no evidence suggestive of severe malaria. Absent:':k.toUpperCase()+': absent findings',no[k]);});
+ if(s.cmNone)add('CHRONIC CONDITIONS',['No known chronic condition']);
+ const dx=x.suggestions.filter(g=>g.selected&&g.support!=='unlikely').map(g=>`${g.name}${g.support==='supported'?'':' (possible)'}`);
+ add('ASSESSMENT / PROVISIONAL DIAGNOSIS',dx.length?dx:['Not established']);add('NOT ASSESSED (key items)',na);
  const t=[];
  if(s.sel.flu)t.push(`Influenza: days since onset ${s.onsetDays||'not recorded'}`);
  if(s.sel.sore&&s.path.sore&&s.path.sore.radt)t.push(`Rapid strep: ${s.path.sore.radt}`);
@@ -498,7 +537,7 @@ function buildNote(s,x){
  if(x.paths.length>1)x.paths.forEach(p=>d.push(`  • ${p.name}: ${word('ab',p)}. ${p.reason}`));
  d.push(`Antibiotic timing: ${x.hold.reason}${x.hold.next?' '+x.hold.next:''}`);
  d.push(`Disposition: ${x.disp.reason}. ${x.disp.next}`);
- add('DECISIONS',d);
+ add('DECISIONS',d.flatMap((t,i)=>i&&!t.startsWith('  •')?['',t]:[t]));
  add('PLAN',[`Review: ${s.reviewDate||'not set'}`,`Safety-net: ${s.safetyNet||'not recorded'}`,...(s.override?[`Clinician override and reason: ${s.override}`]:[])]);
  if(x.missing.length)add('INCOMPLETE',[x.missing.join(', ')]);
  L.push('','Clinician to verify and sign.');
@@ -612,7 +651,7 @@ function update(){
  $('#alerts').innerHTML=x.safety.map(a=>`<div class="alert ${a.level}"><strong>${a.title}</strong><p>${esc(a.text)}</p></div>`).join('')
   +(x.child||x.pregnant?`<div class="alert info"><strong>${x.child?'Child':'Pregnancy'}: adult rules are off</strong><p>${x.child?'Adult pulse, pressure and breathing limits are not applied. Judge vital signs for age.':'Danger signs and malaria testing still apply.'}</p></div>`:'')
   +(x.pregUnsure?`<div class="alert info"><strong>Pregnancy status unsure</strong><p>Do a pregnancy test or clarify before applying adult treatment advice. Danger signs and malaria testing still apply.</p></div>`:'');
- $('#verdicts').innerHTML=`<div class="disp ${x.disp.state}"><h3>Disposition</h3><strong>${x.disp.reason}</strong><p>${esc(x.disp.next)}</p><p class="next">Clinical urgency: ${esc(x.clinicalUrgency.label)}</p></div><div class="v ${x.hold.state}"><span class="ic">${ICON[x.hold.state]}</span><div><h3>Antibiotic now or at review</h3><strong>${esc(x.hold.reason)}</strong><p>${esc(x.hold.next)}</p></div></div>`+card('Antimalarial','am',x.am,x)+card('Antiviral','av',x.av,x)+card('Antibiotic','ab',x.ab,x)
+ sickFace(x);$('#verdicts').innerHTML=`<div class="disp ${x.disp.state}"><h3>Disposition</h3><strong>${x.disp.reason}</strong><p>${esc(x.disp.next)}</p><p class="next">Clinical urgency: ${esc(x.clinicalUrgency.label)}</p></div><div class="v ${x.hold.state}"><span class="ic">${ICON[x.hold.state]}</span><div><h3>Antibiotic now or at review</h3><strong>${esc(x.hold.reason)}</strong><p>${esc(x.hold.next)}</p></div></div>`+card('Antimalarial','am',x.am,x)+card('Antiviral','av',x.av,x)+card('Antibiotic','ab',x.ab,x)
   +(x.paths.length>1?`<ul class="per">${x.paths.map(p=>`<li class="${p.state}"><b>${p.name}:</b> ${word('ab',p)}. ${esc(p.reason)}</li>`).join('')}</ul>`:'')
   +(x.missing.length?`<p class="missing"><b>Still to record:</b> ${x.missing.join(', ')}</p>`:'');
  $('#dock').innerHTML=(x.safety.length?`<span class="urgent wide">${x.safety[0].title}</span>`:'')+[['Malaria','am'],['Antiviral','av'],['Antibiotic','ab']].map(([n,k])=>`<span class="${x[k].state}"><b>${n}</b>${ICON[x[k].state]} ${word(k,x[k],x)}</span>`).join('');
@@ -652,14 +691,35 @@ document.addEventListener('change',e=>{const d=e.target.dataset;if(d.neg){const 
 async function copy(){const n=$('#note');try{if(!navigator.clipboard||!isSecureContext)throw 0;await navigator.clipboard.writeText(n.value);$('#copymsg').textContent='Copied. Paste it into the EMR.';}
  catch(e){n.focus();n.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}$('#copymsg').textContent=ok?'Copied. Paste it into the EMR.':'Note selected. Press Ctrl+C to copy.';}}
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
-const THEMES=[['Regular',[['teal','Teal'],['indigo','Indigo'],['plum','Plum'],['graphite','Graphite']]],['Playful',[['sunrise','Sunrise'],['bubblegum','Bubblegum'],['lagoon','Lagoon'],['aurora','Aurora']]]];
-const PLAYFUL=['sunrise','bubblegum','lagoon','aurora'];
-function setTheme(t,save){if(!THEMES.some(g=>g[1].some(x=>x[0]===t)))t='teal';
- const r=document.documentElement;r.dataset.theme=t;r.dataset.mode=PLAYFUL.includes(t)?'playful':'regular';$('#theme').value=t;
- if(save){try{localStorage.setItem('abx-theme',t)}catch(e){}}}
+const THEMES=[['Regular',[['teal','Teal'],['indigo','Indigo'],['plum','Plum'],['graphite','Graphite']]],['Playful',[['retro','Retro arcade'],['sunrise','Sunrise'],['bubblegum','Bubblegum'],['lagoon','Lagoon'],['aurora','Aurora']]]];
+function sickFace(x){
+ const n=x.clinicalUrgency.n, d=x.disp;
+ const v=x.v||{};
+ const odd=v.hr>120||v.hr<50||v.rr>=25||v.spo2<94||v.temp<36||v.sbp>=180||v.dbp>=110;
+ const ill=Object.values(S.sym||{}).some(Boolean)||!!document.querySelector('#form [data-v=y][aria-pressed=true]');
+ const m = x.vhf&&d.reason==='Isolate and notify' ? ['\u{1F637}','Isolate and notify','#a3201b']
+  : n>=3 ? ['\u{1F975}','Very sick: emergency','#a3201b']
+  : n===2 ? ['\u{1F912}','Sick: urgent assessment','#a3201b']
+  : d.state!=='open' ? (n===1||/observe|prompt review|review today/i.test(d.reason) ? ['\u{1F61F}','Needs review before leaving','#8a5300']
+     : d.state==='test' ? ['\u{1F914}','Further checks needed','#8a5300'] : ['\u{1F642}','No urgent signs recorded','#1f6b3a'])
+  : n===1||odd ? ['\u{1F61F}','So far: worrying findings','#8a5300']
+  : x.fever===true||x.fever==='y' ? ['\u{1F974}','So far: feverish','#8a5300']
+  : ill ? ['\u{1F641}','So far: unwell','#8a5300']
+  : dirty ? ['\u{1F610}','So far: no danger signs recorded','#52666d']
+  : ['\u{1F636}','Waiting for answers','#52666d'];
+ let el=document.getElementById('sick');
+ if(!el){el=document.createElement('button');el.type='button';el.id='sick';el.setAttribute('aria-live','polite');el.innerHTML='<span></span><small></small>';
+  el.onclick=()=>document.getElementById('verdicts').scrollIntoView({block:'center'});document.body.appendChild(el)}
+ if(el.dataset.k===m[1])return;
+ el.dataset.k=m[1];el.style.setProperty('--f',m[2]);el.firstChild.textContent=m[0];el.lastChild.textContent=m[1];
+}
+const PLAYFUL=['retro','sunrise','bubblegum','lagoon','aurora'];
+function setTheme(t,save){if(!THEMES.some(g=>g[1].some(x=>x[0]===t)))t='retro';
+ const r=document.documentElement;r.dataset.theme=t;r.dataset.mode=PLAYFUL.includes(t)?'playful':'regular';r.classList.toggle('fun',PLAYFUL.includes(t));$('#theme').value=t;
+ if(save){try{localStorage.setItem('abx-theme-v2',t)}catch(e){}}}
 $('#theme').innerHTML=THEMES.map(([g,l])=>`<optgroup label="${g}">${l.map(([id,n])=>`<option value="${id}">${n}</option>`).join('')}</optgroup>`).join('');
 $('#theme').addEventListener('change',e=>setTheme(e.target.value,true));
-(function(){let t='teal';try{t=localStorage.getItem('abx-theme')||'teal'}catch(e){}setTheme(t,false)})();
+(function(){let t='retro';try{t=localStorage.getItem('abx-theme-v2')||'retro'}catch(e){}setTheme(t,false)})();
 function burst(el){if(document.documentElement.dataset.mode!=='playful'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const r=el.getBoundingClientRect(),E=['🎉','✨','⭐','💫','🎈'];
  for(let i=0;i<16;i++){const p=document.createElement('span');p.className='conf';p.setAttribute('aria-hidden','true');p.textContent=E[i%E.length];
@@ -667,4 +727,88 @@ function burst(el){if(document.documentElement.dataset.mode!=='playful'||matchMe
   document.body.appendChild(p);setTimeout(()=>p.remove(),1200);}}
 document.addEventListener('click',e=>{const b=e.target.closest('#copy');if(b)burst(b)});
 build();update();
-</script></body></html>
+</script><script>
+if(window.parent!==window){
+ const b=document.createElement('button');b.type='button';b.className='primary';b.id='send';b.textContent='Type into selected EMR field';
+ document.querySelector('#copy').after(' ',b);
+ b.addEventListener('click',()=>parent.postMessage({abxNote:document.querySelector('#note').value},'*'));
+ addEventListener('message',e=>{if(e.source===parent&&e.data&&e.data.abxStatus)document.querySelector('#copymsg').textContent=e.data.abxStatus});
+}
+</script>
+<script>
+(()=>{
+const root=document.documentElement;
+if(window.parent!==window||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+let started=false;
+function start(){
+ if(started||!root.classList.contains('fun'))return;started=true;
+ const tag=document.createElement('script');tag.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+ tag.onload=()=>{try{
+  const r=new THREE.WebGLRenderer({alpha:true,antialias:true}),sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,1,1,100);cam.position.z=20;
+  r.setPixelRatio(Math.min(devicePixelRatio,2));
+  r.domElement.style.cssText='position:fixed;inset:0;z-index:-1;pointer-events:none';r.domElement.setAttribute('aria-hidden','true');document.body.appendChild(r.domElement);
+  const size=()=>{r.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};size();addEventListener('resize',size);
+  sc.add(new THREE.HemisphereLight(0xffffff,0x886699,1));const sun=new THREE.DirectionalLight(0xffffff,.5);sun.position.set(5,8,10);sc.add(sun);
+  const colors=[0xff5fa2,0xffb000,0x2ee6d0,0x8b5cf6,0x3b9bff];
+  const mat=c=>new THREE.MeshPhongMaterial({color:c,shininess:90});
+  const ball=(g,c,x,y,z,k)=>{const b=new THREE.Mesh(new THREE.SphereGeometry(k,20,16),mat(c));b.position.set(x,y,z);g.add(b)};
+  const items=[];
+  for(let i=0;i<22;i++){const g=new THREE.Group(),c=colors[i%5];
+   if(i%2){ball(g,c,0,.55,0,.5);ball(g,0xffffff,0,-.55,0,.5);
+    [[.27,c],[-.27,0xffffff]].forEach(([y,k])=>{const t=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.56,20,1,true),mat(k));t.position.y=y;g.add(t)})}
+   else{ball(g,c,0,0,0,.7);for(let j=0;j<14;j++){const y=1-j/6.5,q=Math.sqrt(1-y*y),a=j*2.4;ball(g,c,Math.cos(a)*q*.9,y*.9,Math.sin(a)*q*.9,.17)}}
+   const side=i%4<2?-1:1;
+   g.position.set(side*(4+Math.random()*12),Math.random()*24-12,-Math.random()*8);
+   sc.add(g);items.push({g,v:.004+Math.random()*.01,s:Math.random()*.012-.006})}
+  const ray=new THREE.Raycaster();addEventListener('click',e=>{
+   if(!root.classList.contains('fun')||e.target.closest('section,header,nav,button,input,select,textarea,a,label,.path'))return;
+   ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},cam);
+   const hit=ray.intersectObjects(sc.children,true)[0];if(!hit||!hit.object.parent.isGroup)return;
+   window.confettiAt&&confettiAt(e.clientX,e.clientY,24);hit.object.parent.position.y=-13});
+  let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+  (function frame(){requestAnimationFrame(frame);const on=root.classList.contains('fun');r.domElement.hidden=!on;if(!on)return;
+   items.forEach(o=>{o.g.position.y+=o.v;if(o.g.position.y>13)o.g.position.y=-13;o.g.rotation.x+=o.s;o.g.rotation.z+=o.s*.7});
+   cam.position.x+=(mx*2-cam.position.x)*.03;cam.position.y+=(-my*2-cam.position.y)*.03;r.render(sc,cam)})();
+ }catch(_){}};
+ document.head.appendChild(tag)}
+new MutationObserver(start).observe(root,{attributes:true,attributeFilter:['class']});start();
+})();
+</script>
+<script>
+(()=>{
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+window.confettiAt=(x,y,n)=>{
+ if(calm.matches||!document.documentElement.classList.contains('fun'))return;
+ const c=['#ff5fa2','#ffb000','#2ee6d0','#8b5cf6','#3b9bff'],bits=['','','','\u2728','\u{1F48A}'];
+ for(let i=0;i<n;i++){const p=document.createElement('span'),t=bits[i%5],a=Math.random()*6.283,d=30+Math.random()*(n*4);
+  p.textContent=t;p.setAttribute('aria-hidden','true');
+  p.style.cssText=`position:fixed;left:${x}px;top:${y}px;z-index:99;pointer-events:none;font-size:16px;`+(t?'':`width:8px;height:12px;border-radius:2px;background:${c[i%5]}`);
+  document.body.appendChild(p);
+  p.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+60}px) rotate(${Math.random()*720}deg)`,opacity:0}],{duration:700+Math.random()*600,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>p.remove()}};
+addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+ if(b.matches('.primary'))confettiAt(x,y,60);},true);
+})();
+</script>
+<style>
+#prog{position:fixed;top:0;left:0;right:0;height:6px;background:#ffffff55;z-index:100;pointer-events:none}
+#prog i{display:block;height:100%;width:0;background:var(--acc,#7fb8ff)}
+#prog b{position:absolute;top:2px;left:0;transform:translateX(-50%);background:#fff;color:#132a33;border-radius:20px;padding:1px 8px;font:700 12px system-ui,sans-serif;box-shadow:0 1px 4px #0005;white-space:nowrap}
+@media print{#prog{display:none}}
+</style>
+<script>
+(()=>{
+const bar=document.createElement('div');bar.id='prog';bar.setAttribute('aria-hidden','true');bar.innerHTML='<i></i><b></b>';document.body.appendChild(bar);
+const fill=bar.firstChild,tag=bar.lastChild,root=document.documentElement;
+function draw(){
+ const max=root.scrollHeight-innerHeight,p=max>0?Math.min(1,Math.max(0,scrollY/max)):1,n=Math.round(p*100),fun=root.classList.contains('fun');
+ fill.style.width=n+'%';
+ tag.textContent=fun?(n>=99?'\u{1F389} Done!':(n<50?'\u{1F48A} ':'\u{1F680} ')+n+'%'):n+'%';
+ const half=tag.offsetWidth/2;tag.style.left=Math.min(innerWidth-half-4,Math.max(half+4,p*innerWidth))+'px'}
+addEventListener('scroll',draw,{passive:true});addEventListener('resize',draw);
+new ResizeObserver(draw).observe(document.body);
+new MutationObserver(draw).observe(root,{attributes:true,attributeFilter:['class']});
+draw();
+})();
+</script>
+</body></html>
